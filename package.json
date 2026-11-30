@@ -25,6 +25,7 @@
     "labels": []
   },
   "scripts": {
+    "coverage": "node --test --experimental-test-coverage test/suite.test.mjs",
     "quickstart": "node samples/quickstart/run.mjs",
     "test": "node --test test/suite.test.mjs",
     "gate": "node scripts/gate.mjs",
