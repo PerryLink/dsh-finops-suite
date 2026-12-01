@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-finops-suite-hero-en-dark.webp">
-  <img src="docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="dsh-finops-suite हीरो: नाम और पंक्ति चार सदस्य, एक इंस्टॉल, चार सटीक संस्करण, एक सेट; दाईं ओर एक ही संस्करण सेट चार सदस्य पंक्तियों को पकड़े हुए — dsh-einvoice 0.2.0-alpha.11 (ई-इनवॉइस), dsh-bankrec 0.1.0-alpha.16 (बैंक रिकंसिलिएशन), dsh-ap-three-way 0.1.0 (थ्री-वे मैच) और dsh-travel-recon 0.1.0-alpha.13 (ट्रैवल रिकंसिलिएशन) —, हर पंक्ति पर [manifest pin] और profile: enabled, अंत में 4/4 resolved गिनती">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="dsh-finops-suite हीरो: नाम और पंक्ति चार सदस्य, एक इंस्टॉल, चार सटीक संस्करण, एक सेट; दाईं ओर एक ही संस्करण सेट चार सदस्य पंक्तियों को पकड़े हुए — dsh-einvoice 0.2.0-alpha.11 (ई-इनवॉइस), dsh-bankrec 0.1.0-alpha.16 (बैंक रिकंसिलिएशन), dsh-ap-three-way 0.1.0 (थ्री-वे मैच) और dsh-travel-recon 0.1.0-alpha.13 (ट्रैवल रिकंसिलिएशन) —, हर पंक्ति पर [manifest pin] और profile: enabled, अंत में 4/4 resolved गिनती">
 </picture>
 
 # dsh-finops-suite
@@ -40,8 +40,8 @@ dsh plugin --profile <profile> add dsh-finops-suite
 `dsh-finops-suite` वित्त-संचालन के चारों पैकेज एक साथ इंस्टॉल करती है: ई-इनवॉइस (`dsh-einvoice`), बैंक रिकंसिलिएशन (`dsh-bankrec`), थ्री-वे मैच (`dsh-ap-three-way`) और ट्रैवल रिकंसिलिएशन (`dsh-travel-recon`)। `package.json#dependencies` चारों सदस्यों को सटीक संस्करणों पर पिन करता है, और `cordis.patch.yml` प्रोफ़ाइल में चार सदस्य पंक्तियाँ जोड़ता है। इंस्टॉल के बाद बंडल किया गया ऑफ़लाइन नमूना चलाएँ: टर्मिनल हर सदस्य, उसका पिन किया संस्करण और रिज़ॉल्व होने का स्रोत दिखाता है — 4/4 resolved का मतलब है कि सेट पूरा है। सूट एक **सिर्फ़-इंस्टॉल बंडल** है: कोई टूल सतह नहीं, कोई कॉन्फ़िगरेशन कुंजी नहीं, कोई दस्तावेज़ नहीं पढ़ा जाता, कोई मॉडल कॉल नहीं, कोई नेटवर्क नहीं और कोई फ़ाइल नहीं लिखी जाती। असली इनवॉइस, स्टेटमेंट, थ्री-वे पंक्तियाँ और यात्रा दावे चारों सदस्यों के अपने टूल संभालते हैं।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-finops-suite-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-finops-suite-flow-v5-light.svg" width="100%" alt="dsh-finops-suite संरचना (सीढ़ी): ऊपर बाएँ केवल एक प्रवेश — एक इंस्टॉल कमांड और वे तीन फ़ाइलें जो वह पढ़ती है (package.json, cordis.patch.yml, profile.json); तीन चरण नीचे बाएँ से ऊपर चढ़ते हैं: (1) मैनिफ़ेस्ट पढ़े जा सकते हैं (package.json से dsh.bundle.patch, चार id/name पंक्तियाँ), विफलता E_SUITE_MANIFEST_MISSING; (2) पंक्तियाँ पिन से मेल खाती हैं (patch चार ids == deps चार pins, id == name, कोई दोहराव नहीं), विफलता E_SUITE_PATCH_MISMATCH; (3) संस्करण ताला लगे रहते हैं (installed == pin या मैनिफ़ेस्ट पिन, profile पंक्ति वही संस्करण), विफलता E_SUITE_VERSION_MISMATCH; दाईं ओर निर्णय मंच 4/4 resolved, चारों सटीक संस्करण और network: false, writes: 0, tools: 0, config keys: 0 दिखाता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-light.svg" width="100%" alt="dsh-finops-suite संरचना (सीढ़ी): ऊपर बाएँ केवल एक प्रवेश — एक इंस्टॉल कमांड और वे तीन फ़ाइलें जो वह पढ़ती है (package.json, cordis.patch.yml, profile.json); तीन चरण नीचे बाएँ से ऊपर चढ़ते हैं: (1) मैनिफ़ेस्ट पढ़े जा सकते हैं (package.json से dsh.bundle.patch, चार id/name पंक्तियाँ), विफलता E_SUITE_MANIFEST_MISSING; (2) पंक्तियाँ पिन से मेल खाती हैं (patch चार ids == deps चार pins, id == name, कोई दोहराव नहीं), विफलता E_SUITE_PATCH_MISMATCH; (3) संस्करण ताला लगे रहते हैं (installed == pin या मैनिफ़ेस्ट पिन, profile पंक्ति वही संस्करण), विफलता E_SUITE_VERSION_MISMATCH; दाईं ओर निर्णय मंच 4/4 resolved, चारों सटीक संस्करण और network: false, writes: 0, tools: 0, config keys: 0 दिखाता है">
 </picture>
 
 ## किसके लिए है / किसके लिए नहीं
@@ -157,9 +157,9 @@ node samples/quickstart/run.mjs
 
 वास्तविक आउटपुट «तीन चरणों में शुरुआत» के चरण 3 में है। स्क्रीनशॉट उसी कमांड का असली टर्मिनल आउटपुट है, 2026-11-02 को लिया गया (तब सूट संस्करण `0.1.0-alpha.9` था; सदस्य संस्करण अब जैसे हैं वैसे ही थे):
 
-![dsh-finops-suite quickstart का असली टर्मिनल आउटपुट](docs/assets/quickstart.png)
+![dsh-finops-suite quickstart का असली टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/quickstart.png)
 
-![dsh-finops-suite quickstart का असली टर्मिनल आउटपुट](docs/assets/dsh-finops-suite-demo.gif)
+![dsh-finops-suite quickstart का असली टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

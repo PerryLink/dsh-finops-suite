@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-finops-suite-hero-en-dark.webp">
-  <img src="docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="Banner do dsh-finops-suite: o nome e a linha quatro membros, uma instalação, quatro versões exatas, um conjunto; à direita, um único conjunto de versões prende quatro linhas de membros — dsh-einvoice 0.2.0-alpha.11 (fatura eletrônica), dsh-bankrec 0.1.0-alpha.16 (conciliação bancária), dsh-ap-three-way 0.1.0 (three-way match) e dsh-travel-recon 0.1.0-alpha.13 (conciliação de viagens) —, cada linha com [manifest pin] e profile: enabled, fechado pela contagem 4/4 resolved">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="Banner do dsh-finops-suite: o nome e a linha quatro membros, uma instalação, quatro versões exatas, um conjunto; à direita, um único conjunto de versões prende quatro linhas de membros — dsh-einvoice 0.2.0-alpha.11 (fatura eletrônica), dsh-bankrec 0.1.0-alpha.16 (conciliação bancária), dsh-ap-three-way 0.1.0 (three-way match) e dsh-travel-recon 0.1.0-alpha.13 (conciliação de viagens) —, cada linha com [manifest pin] e profile: enabled, fechado pela contagem 4/4 resolved">
 </picture>
 
 # dsh-finops-suite
@@ -40,8 +40,8 @@ dsh plugin --profile <profile> add dsh-finops-suite
 `dsh-finops-suite` instala de uma vez os quatro pacotes de finanças e operações: fatura eletrônica (`dsh-einvoice`), conciliação bancária (`dsh-bankrec`), three-way match (`dsh-ap-three-way`) e conciliação de viagens (`dsh-travel-recon`). `package.json#dependencies` fixa os quatro membros em versões exatas e `cordis.patch.yml` insere as quatro linhas de membros no perfil. Depois de instalar, execute o exemplo offline incluído: o terminal mostra cada membro, sua versão fixada e de onde ela resolveu; 4/4 resolved significa que o conjunto está completo. A suíte é um **bundle somente de instalação**: sem superfície de ferramentas, sem chaves de configuração, sem ler documentos, sem chamada de modelo, sem rede e sem gravar arquivos. As faturas, extratos, linhas de three-way e despesas de viagem reais são tratados pelas ferramentas dos quatro membros.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-finops-suite-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-finops-suite-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-finops-suite (escada): no alto à esquerda fica a única entrada — um comando de instalação e os três arquivos que ele lê (package.json, cordis.patch.yml, profile.json); três degraus sobem da esquerda inferior: (1) os manifestos são legíveis (package.json para dsh.bundle.patch, quatro linhas id/name), falha E_SUITE_MANIFEST_MISSING; (2) as linhas coincidem com os pins (patch quatro ids == deps quatro pins, id == name, sem duplicatas), falha E_SUITE_PATCH_MISMATCH; (3) as versões ficam travadas (installed == pin ou o pin do manifesto, a linha do perfil com a mesma versão), falha E_SUITE_VERSION_MISMATCH; o púlpito de veredito à direita imprime 4/4 resolved com as quatro versões exatas e network: false, writes: 0, tools: 0, config keys: 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-finops-suite (escada): no alto à esquerda fica a única entrada — um comando de instalação e os três arquivos que ele lê (package.json, cordis.patch.yml, profile.json); três degraus sobem da esquerda inferior: (1) os manifestos são legíveis (package.json para dsh.bundle.patch, quatro linhas id/name), falha E_SUITE_MANIFEST_MISSING; (2) as linhas coincidem com os pins (patch quatro ids == deps quatro pins, id == name, sem duplicatas), falha E_SUITE_PATCH_MISMATCH; (3) as versões ficam travadas (installed == pin ou o pin do manifesto, a linha do perfil com a mesma versão), falha E_SUITE_VERSION_MISMATCH; o púlpito de veredito à direita imprime 4/4 resolved com as quatro versões exatas e network: false, writes: 0, tools: 0, config keys: 0">
 </picture>
 
 ## Para que serve / para que não serve
@@ -157,9 +157,9 @@ node samples/quickstart/run.mjs
 
 A saída real está no passo 3 de «Instalação em três passos». A captura é a saída real de terminal do mesmo comando, obtida em 2026-11-02 (na época a versão da suíte era `0.1.0-alpha.9`; as versões dos membros são as mesmas de agora):
 
-![Saída real de terminal do quickstart do dsh-finops-suite](docs/assets/quickstart.png)
+![Saída real de terminal do quickstart do dsh-finops-suite](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/quickstart.png)
 
-![Saída real de terminal do quickstart do dsh-finops-suite](docs/assets/dsh-finops-suite-demo.gif)
+![Saída real de terminal do quickstart do dsh-finops-suite](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

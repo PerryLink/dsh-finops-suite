@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-finops-suite-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-finops-suite-hero-zh-light.webp" width="100%" alt="dsh-finops-suite 横幅：左侧一句话「一条命令装齐财务运营四件套，四个成员锁在同一组精确版本」；右侧一根同一组精确版本梁夹住四行成员——dsh-einvoice 0.2.0-alpha.11（电子发票）、dsh-bankrec 0.1.0-alpha.16（银行对账）、dsh-ap-three-way 0.1.0（三单匹配）、dsh-travel-recon 0.1.0-alpha.13（差旅对账），每行标出 [manifest pin] 与 profile: enabled，底部 4/4 resolved 与 profile 4/4 行已启用">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-zh-light.webp" width="100%" alt="dsh-finops-suite 横幅：左侧一句话「一条命令装齐财务运营四件套，四个成员锁在同一组精确版本」；右侧一根同一组精确版本梁夹住四行成员——dsh-einvoice 0.2.0-alpha.11（电子发票）、dsh-bankrec 0.1.0-alpha.16（银行对账）、dsh-ap-three-way 0.1.0（三单匹配）、dsh-travel-recon 0.1.0-alpha.13（差旅对账），每行标出 [manifest pin] 与 profile: enabled，底部 4/4 resolved 与 profile 4/4 行已启用">
 </picture>
 
 # dsh-finops-suite
@@ -40,8 +40,8 @@ dsh plugin --profile <profile> add dsh-finops-suite
 `dsh-finops-suite` 一次装齐财务运营四件套：电子发票（`dsh-einvoice`）、银行对账（`dsh-bankrec`）、三单匹配（`dsh-ap-three-way`）与差旅对账（`dsh-travel-recon`）。`package.json#dependencies` 把四个成员钉在精确版本上，`cordis.patch.yml` 在 profile 里插入四行成员；装完跑一遍自带离线样例，终端逐行给出成员、固定版本与解析来源——4/4 resolved 才算装全。套件是 **install-only bundle**：没有工具面、没有配置键，不读单据、不调用模型、不联网、不写文件；真正的发票、流水、三单与差旅行程，由四个成员各自的工具处理。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-finops-suite-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-finops-suite-flow-v5-light.svg" width="100%" alt="dsh-finops-suite 结构图（阶梯）：左上是唯一入口——一条安装命令和它只读的三个文件（package.json、cordis.patch.yml、profile.json）；三级台阶自左下向右上：① 清单可读（package.json → dsh.bundle.patch、patch 四行 id/name），失败码 E_SUITE_MANIFEST_MISSING；② 行与钉对得上（patch 四行 == deps 四钉、id == name、无重复 id），失败码 E_SUITE_PATCH_MISMATCH；③ 版本锁住（installed == pin 或清单钉、profile 行同名同版本），失败码 E_SUITE_VERSION_MISMATCH；右侧判决台给出 4/4 resolved、四个成员的精确版本与 network: false、writes: 0、tools: 0、config keys: 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-light.svg" width="100%" alt="dsh-finops-suite 结构图（阶梯）：左上是唯一入口——一条安装命令和它只读的三个文件（package.json、cordis.patch.yml、profile.json）；三级台阶自左下向右上：① 清单可读（package.json → dsh.bundle.patch、patch 四行 id/name），失败码 E_SUITE_MANIFEST_MISSING；② 行与钉对得上（patch 四行 == deps 四钉、id == name、无重复 id），失败码 E_SUITE_PATCH_MISMATCH；③ 版本锁住（installed == pin 或清单钉、profile 行同名同版本），失败码 E_SUITE_VERSION_MISMATCH；右侧判决台给出 4/4 resolved、四个成员的精确版本与 network: false、writes: 0、tools: 0、config keys: 0">
 </picture>
 
 ## 适合与不适合
@@ -157,9 +157,9 @@ node samples/quickstart/run.mjs
 
 真实输出见上方「三步上手」第 3 步。截图是 2026-11-02 捕获的同一条命令的真实终端输出（当时 suite 版本为 `0.1.0-alpha.9`；成员版本与现在一致）：
 
-![dsh-finops-suite quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-finops-suite quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/quickstart.png)
 
-![dsh-finops-suite quickstart 真实运行输出](docs/assets/dsh-finops-suite-demo.gif)
+![dsh-finops-suite quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-finops-suite-hero-en-dark.webp">
-  <img src="docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="dsh-finops-suite hero: the wordmark and the line four members, one install, four exact pins, one set; on the right one pin set clamps four member rows — dsh-einvoice 0.2.0-alpha.11 (e-invoicing), dsh-bankrec 0.1.0-alpha.16 (bank reconciliation), dsh-ap-three-way 0.1.0 (three-way match) and dsh-travel-recon 0.1.0-alpha.13 (travel reconciliation) — each row carrying [manifest pin] and profile: enabled, closed by a 4/4 resolved tally">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="dsh-finops-suite hero: the wordmark and the line four members, one install, four exact pins, one set; on the right one pin set clamps four member rows — dsh-einvoice 0.2.0-alpha.11 (e-invoicing), dsh-bankrec 0.1.0-alpha.16 (bank reconciliation), dsh-ap-three-way 0.1.0 (three-way match) and dsh-travel-recon 0.1.0-alpha.13 (travel reconciliation) — each row carrying [manifest pin] and profile: enabled, closed by a 4/4 resolved tally">
 </picture>
 
 # dsh-finops-suite
@@ -42,8 +42,8 @@ dsh plugin --profile <profile> add dsh-finops-suite
 `dsh-finops-suite` installs all four finance-ops packages in one go: e-invoicing (`dsh-einvoice`), bank reconciliation (`dsh-bankrec`), three-way match (`dsh-ap-three-way`) and travel reconciliation (`dsh-travel-recon`). `package.json#dependencies` pins the four members to exact versions, and `cordis.patch.yml` inserts the four member rows into the profile. After install, run the bundled offline sample: the terminal prints each member, its pinned version and how it resolved — 4/4 resolved means the set is complete. The suite is an **install-only bundle**: no tool surface, no configuration keys, no documents read, no model call, no network, no files written. The real invoices, statements, match rows and travel claims are handled by the four members' own tools.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-finops-suite-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-finops-suite-flow-v5-light.svg" width="100%" alt="dsh-finops-suite structure (staircase): top left is the only entry — one install command and the three files it reads (package.json, cordis.patch.yml, profile.json); three gates climb from bottom left: (1) manifests are readable (package.json to dsh.bundle.patch, four id/name rows), failure E_SUITE_MANIFEST_MISSING; (2) rows match the pins (patch four ids == deps four pins, id == name, no duplicate id), failure E_SUITE_PATCH_MISMATCH; (3) versions stay locked (installed == pin or the manifest pin, the profile row carries the same version), failure E_SUITE_VERSION_MISMATCH; the verdict bench on the right prints 4/4 resolved with all four exact versions plus network: false, writes: 0, tools: 0 and config keys: 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-light.svg" width="100%" alt="dsh-finops-suite structure (staircase): top left is the only entry — one install command and the three files it reads (package.json, cordis.patch.yml, profile.json); three gates climb from bottom left: (1) manifests are readable (package.json to dsh.bundle.patch, four id/name rows), failure E_SUITE_MANIFEST_MISSING; (2) rows match the pins (patch four ids == deps four pins, id == name, no duplicate id), failure E_SUITE_PATCH_MISMATCH; (3) versions stay locked (installed == pin or the manifest pin, the profile row carries the same version), failure E_SUITE_VERSION_MISMATCH; the verdict bench on the right prints 4/4 resolved with all four exact versions plus network: false, writes: 0, tools: 0 and config keys: 0">
 </picture>
 
 ## Best for / not for
@@ -159,9 +159,9 @@ node samples/quickstart/run.mjs
 
 The real output is in step 3 of "Three-step setup". The screenshot is the real terminal output of the same command captured on 2026-11-02 (suite version was `0.1.0-alpha.9` then; member versions are the same as now):
 
-![dsh-finops-suite quickstart real terminal output](docs/assets/quickstart.png)
+![dsh-finops-suite quickstart real terminal output](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/quickstart.png)
 
-![dsh-finops-suite quickstart real terminal output](docs/assets/dsh-finops-suite-demo.gif)
+![dsh-finops-suite quickstart real terminal output](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
