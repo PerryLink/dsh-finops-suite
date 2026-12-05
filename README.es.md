@@ -11,8 +11,6 @@
 
 Suite solo de instalación para DeepSeek Harness: factura electrónica (`dsh-einvoice`), conciliación bancaria (`dsh-bankrec`), matching de tres vías (`dsh-ap-three-way`) y conciliación de viajes (`dsh-travel-recon`), fijados a un único conjunto de versiones exactas e instalados juntos. La suite no tiene superficie de herramientas propia: no lee documentos, no hace llamadas de red, no invoca modelos y mantiene la entrada y la salida en local.
 
-Última verificación: DeepSeek Harness.
-
 Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
