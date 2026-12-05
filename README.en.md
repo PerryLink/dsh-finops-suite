@@ -7,13 +7,13 @@
 
 # dsh-finops-suite
 
-Current version `0.1.1`.
+Current version `0.1.2`.
 
 **Install the four finance-ops packages in one command — then verify every member version resolves.**
 
 An install-only suite for DeepSeek Harness: e-invoicing (`dsh-einvoice`), bank reconciliation (`dsh-bankrec`), three-way match (`dsh-ap-three-way`) and travel reconciliation (`dsh-travel-recon`) pinned to one exact version set and installed together. The suite has no tool surface of its own — it reads no documents, makes no network calls, invokes no model, and keeps input and output local.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
