@@ -11,7 +11,7 @@
 
 面向 DeepSeek Harness 的纯安装型套件：把电子发票（`dsh-einvoice`）、银行对账（`dsh-bankrec`）、三单匹配（`dsh-ap-three-way`）与差旅对账（`dsh-travel-recon`）钉在同一组精确版本上一起装。套件本身没有工具面——不读单据、不联网、不调用模型，输入输出都留在本地。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -107,7 +107,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.3
+   suite:    dsh-finops-suite 0.1.4
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -141,7 +141,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-套件当前版本：`0.1.3`（与 `package.json` 一致）。
+套件当前版本：`0.1.4`（与 `package.json` 一致）。
 
 ## 示例
 
@@ -326,7 +326,7 @@ pnpm check             # node scripts/check.mjs（查 registry，CI 用）
 
 五语 README：`README.md` 是中文源，`README.en.md` / `README.es.md` / `README.pt.md` / `README.hi.md` 同步。
 
-当前版本：`0.1.3`（与 `package.json` 一致）。历史本地验证（2026-11-02）：`node --test test/suite.test.mjs` 8 项通过，`node samples/quickstart/run.mjs --check` 与当时金标一致；2026-12-12 已按当前依赖重新生成金标，检查恢复通过。
+当前版本：`0.1.4`（与 `package.json` 一致）。历史本地验证（2026-11-02）：`node --test test/suite.test.mjs` 8 项通过，`node samples/quickstart/run.mjs --check` 与当时金标一致；2026-12-12 已按当前依赖重新生成金标，检查恢复通过。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 
