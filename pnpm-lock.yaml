@@ -9,16 +9,16 @@ importers:
   .:
     dependencies:
       dsh-ap-three-way:
-        specifier: ^0.2.3
+        specifier: 0.2.3
         version: 0.2.3(@deepseek-ai/cordis@4.1.0)
       dsh-bankrec:
-        specifier: ^0.2.2
+        specifier: 0.2.2
         version: 0.2.2(@deepseek-ai/cordis@4.1.0)
       dsh-einvoice:
-        specifier: ^0.3.2
+        specifier: 0.3.2
         version: 0.3.2(@deepseek-ai/cordis@4.1.0)
       dsh-travel-recon:
-        specifier: ^0.2.2
+        specifier: 0.2.2
         version: 0.2.2(@deepseek-ai/cordis@4.1.0)
 
 packages:

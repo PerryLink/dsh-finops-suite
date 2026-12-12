@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="Banner de dsh-finops-suite: el nombre y la línea cuatro miembros, una instalación, cuatro versiones exactas, un conjunto; a la derecha, un único conjunto de versiones abraza cuatro filas de miembros — dsh-einvoice 0.2.0-alpha.11 (factura electrónica), dsh-bankrec 0.1.0-alpha.16 (conciliación bancaria), dsh-ap-three-way 0.1.0 (matching de tres vías) y dsh-travel-recon 0.1.0-alpha.13 (conciliación de viajes) —, cada fila con [manifest pin] y profile: enabled, cerrado por el recuento 4/4 resolved">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="Banner de dsh-finops-suite: el nombre y la línea cuatro miembros, una instalación, cuatro versiones exactas, un conjunto; a la derecha, un único conjunto de versiones abraza cuatro filas de miembros — dsh-einvoice 0.3.2 (factura electrónica), dsh-bankrec 0.2.2 (conciliación bancaria), dsh-ap-three-way 0.2.3 (matching de tres vías) y dsh-travel-recon 0.2.2 (conciliación de viajes) —, cada fila con [manifest pin] y profile: enabled, cerrado por el recuento 4/4 resolved">
 </picture>
 
 # dsh-finops-suite
@@ -11,7 +11,7 @@
 
 Suite solo de instalación para DeepSeek Harness: factura electrónica (`dsh-einvoice`), conciliación bancaria (`dsh-bankrec`), matching de tres vías (`dsh-ap-three-way`) y conciliación de viajes (`dsh-travel-recon`), fijados a un único conjunto de versiones exactas e instalados juntos. La suite no tiene superficie de herramientas propia: no lee documentos, no hace llamadas de red, no invoca modelos y mantiene la entrada y la salida en local.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -107,17 +107,17 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.0
+   suite:    dsh-finops-suite 0.1.3
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
-     dsh-einvoice         0.2.0-alpha.11   [manifest pin]    profile=enabled
-     dsh-bankrec          0.1.0-alpha.16   [manifest pin]    profile=enabled
-     dsh-ap-three-way     0.1.0   [manifest pin]    profile=enabled
-     dsh-travel-recon     0.1.0-alpha.13   [manifest pin]    profile=enabled
+     dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
+     dsh-bankrec          0.2.2   [manifest pin]    profile=enabled
+     dsh-ap-three-way     0.2.3   [manifest pin]    profile=enabled
+     dsh-travel-recon     0.2.2   [manifest pin]    profile=enabled
    network:  false (no fetch, no registry call)
    ```
 
-   El archivo dorado aún registra `0.1.0-alpha.9`, así que `--check` informa hoy de una discrepancia con el dorado al final; la resolución de miembros sigue siendo 4/4. Véase «Limitaciones conocidas».
+   El archivo dorado se regenera desde la publicación actual, así que `--check` coincide campo por campo; la resolución de miembros es 4/4.
 
 **Desinstalar**: `dsh plugin --profile <profile> remove dsh-finops-suite` (o borra la fila del patch del perfil). Desinstalar la suite elimina solo su fila; los paquetes miembros siguen instalados. Elimínalos individualmente si ya no los necesitas. Véase [SUITE.md](SUITE.md).
 
@@ -136,12 +136,12 @@ La suite solo instala estos miembros y no tiene superficie de herramientas propi
 
 | Miembro | Versión fijada |
 |---|---:|
-| `dsh-einvoice` | `0.2.0-alpha.11` |
-| `dsh-bankrec` | `0.1.0-alpha.16` |
-| `dsh-ap-three-way` | `0.1.0` |
-| `dsh-travel-recon` | `0.1.0-alpha.13` |
+| `dsh-einvoice` | `0.3.2` |
+| `dsh-bankrec` | `0.2.2` |
+| `dsh-ap-three-way` | `0.2.3` |
+| `dsh-travel-recon` | `0.2.2` |
 
-Versión actual de la suite: `0.1.0` (coincide con `package.json`).
+Versión actual de la suite: `0.1.3` (coincide con `package.json`).
 
 ## Ejemplo
 
@@ -155,7 +155,7 @@ Después ejecuta el ejemplo incluido desde el directorio del paquete (offline, s
 node samples/quickstart/run.mjs
 ```
 
-La salida real está en el paso 3 de «Instalación en tres pasos». La captura es la salida real de terminal del mismo comando, tomada el 2026-11-02 (entonces la versión de la suite era `0.1.0-alpha.9`; las versiones de los miembros son las mismas que ahora):
+La salida real está en el paso 3 de «Instalación en tres pasos». La captura es la salida histórica de terminal del mismo comando, tomada el 2026-11-02 (entonces la versión de la suite era `0.1.0-alpha.9`, con las versiones antiguas de los miembros); para la salida actual, ejecuta `node samples/quickstart/run.mjs`:
 
 ![Salida real de terminal del quickstart de dsh-finops-suite](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/quickstart.png)
 
@@ -172,7 +172,7 @@ La suite es un bundle solo de instalación: **sin esquema Config y sin claves en
 | Ajustable | Dónde | Valor actual | Notas |
 |---|---|---|---|
 | Conjunto de miembros | `cordis.patch.yml` | `dsh-einvoice`, `dsh-bankrec`, `dsh-ap-three-way`, `dsh-travel-recon` | Una fila `id` + `name` por miembro; debe coincidir exactamente con `dependencies` |
-| Versiones de miembros | `package.json#dependencies` | `0.2.0-alpha.11`, `0.1.0-alpha.16`, `0.1.0`, `0.1.0-alpha.13` | Versiones exactas; actualizar un miembro provoca `E_SUITE_VERSION_MISMATCH` |
+| Versiones de miembros | `package.json#dependencies` | `0.3.2`, `0.2.2`, `0.2.3`, `0.2.2` | Versiones exactas; actualizar un miembro provoca `E_SUITE_VERSION_MISMATCH` |
 | Destino de instalación | `dsh plugin --profile <profile>` | a tu elección | La suite solo se instala en el perfil indicado |
 | Metadatos de demo | `package.json#dsh.demo` | `sample` / `prompt` / `expect` / `screenshot` | Declara el ejemplo offline, el prompt y las rutas de evidencia |
 
@@ -267,7 +267,7 @@ La instalación no lee documentos de negocio; el ejemplo incluido solo lee tres 
 - **Solo instalación.** La suite no tiene superficie de herramientas propia; no puede procesar facturas, extractos, filas de tres vías ni gastos de viaje, y no ofrece OCR, conexión bancaria directa ni integración con ERP. Esas capacidades (cuando existen) pertenecen a los miembros.
 - **Alpha / partial / not counted.** Sin declaración de GA ni de disponibilidad para producción; las filas públicas de aceptación con `counted=false` no cuentan como aceptación formal.
 - **Las versiones las decide la suite.** Con los miembros fijados, actualizar uno solo falla; cambiar la versión de un miembro exige una nueva versión de la suite.
-- **El archivo dorado del ejemplo aún registra `0.1.0-alpha.9`.** `samples/quickstart/expected/result.json` se escribió para una suite anterior, mientras que el paquete actual es `0.1.0`; por eso `node samples/quickstart/run.mjs --check` y los tests que dependen de él informan de una discrepancia con el dorado. `run.mjs --json` sigue resolviendo 4/4; regenerar el dorado restaura la comprobación. Esto no afecta a la instalación ni a la resolución de miembros.
+- **El archivo dorado del ejemplo coincide con la publicación actual.** `samples/quickstart/expected/result.json` se regenera desde el `package.json` actual y `run.mjs --json`; `node samples/quickstart/run.mjs --check` y los tests que dependen de él pasan.
 - **Sin claves de configuración.** Los ajustes de cada miembro están en su README; la suite no añade interruptores.
 
 ## Interoperabilidad con otros plugins DSH
@@ -326,7 +326,7 @@ Las figuras las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-asset
 
 README en cinco idiomas: `README.md` es la fuente en chino; `README.en.md`, `README.es.md`, `README.pt.md` y `README.hi.md` lo siguen.
 
-Versión actual: `0.1.0` (coincide con `package.json`). Verificación local histórica (2026-11-02): `node --test test/suite.test.mjs` pasó 8 tests y `node samples/quickstart/run.mjs --check` coincidía con el dorado de entonces; el desfase actual del dorado se describe en «Limitaciones conocidas».
+Versión actual: `0.1.3` (coincide con `package.json`). Verificación local histórica (2026-11-02): `node --test test/suite.test.mjs` pasó 8 tests y `node samples/quickstart/run.mjs --check` coincidía con el dorado de entonces; el dorado se regeneró con los pines actuales el 2026-12-12 y la comprobación vuelve a pasar.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 
