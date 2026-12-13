@@ -4,6 +4,10 @@
 
 ## [0.1.6] - 2026-12-13
 
+### Fixed
+
+- Docs: regenerate the quickstart golden file (`samples/quickstart/expected/result.json`) and sync the five-language inline output and version claims to `0.1.6`; after the `0.1.6` bump the golden still embedded `0.1.4`, so `node samples/quickstart/run.mjs --check` and two `test/suite.test.mjs` cases failed.
+
 ### Changed
 
 - Image assets are now labelled as **Illustrative mockup** (frames rendered from real command output, not screenshots): README captions/alt text were corrected, and `capture.json`/`screenshots.json` record the illustrative flag. No code/API change.

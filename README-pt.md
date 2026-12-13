@@ -103,11 +103,11 @@ dsh plugin --profile <profile> add dsh-finops-suite
    node samples/quickstart/run.mjs
    ```
 
-   Saída real (executada em 2026-11-05, trecho de resolução de membros):
+   Saída real (executada em 2026-12-13, trecho de resolução de membros):
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.4
+   suite:    dsh-finops-suite 0.1.6
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -326,7 +326,7 @@ As figuras são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-
 
 README em cinco idiomas: `README.md` é a fonte em chinês; `README-en.md`, `README-es.md`, `README-pt.md` e `README-hi.md` o acompanham.
 
-Versão atual: `0.1.6` (igual a `package.json`). Verificação local histórica (2026-11-02): `node --test test/suite.test.mjs` passou 8 testes e `node samples/quickstart/run.mjs --check` batia com o dourado da época; o dourado foi regenerado com os pins atuais em 2026-12-12 e a checagem volta a passar.
+Versão atual: `0.1.6` (igual a `package.json`). Verificação local histórica (2026-11-02): `node --test test/suite.test.mjs` passou 8 testes e `node samples/quickstart/run.mjs --check` batia com o dourado da época; o dourado foi regenerado com os pins atuais em 2026-12-13 e a checagem volta a passar.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

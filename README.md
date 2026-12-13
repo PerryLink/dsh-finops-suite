@@ -103,11 +103,11 @@ dsh plugin --profile <profile> add dsh-finops-suite
    node samples/quickstart/run.mjs
    ```
 
-   真实输出（2026-11-05 实跑，成员解析段）：
+   真实输出（2026-12-13 实跑，成员解析段）：
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.4
+   suite:    dsh-finops-suite 0.1.6
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -326,7 +326,7 @@ pnpm check             # node scripts/check.mjs（查 registry，CI 用）
 
 五语 README：`README.md` 是中文源，`README-en.md` / `README-es.md` / `README-pt.md` / `README-hi.md` 同步。
 
-当前版本：`0.1.6`（与 `package.json` 一致）。历史本地验证（2026-11-02）：`node --test test/suite.test.mjs` 8 项通过，`node samples/quickstart/run.mjs --check` 与当时金标一致；2026-12-12 已按当前依赖重新生成金标，检查恢复通过。
+当前版本：`0.1.6`（与 `package.json` 一致）。历史本地验证（2026-11-02）：`node --test test/suite.test.mjs` 8 项通过，`node samples/quickstart/run.mjs --check` 与当时金标一致；2026-12-13 已按当前依赖重新生成金标，检查恢复通过。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 
