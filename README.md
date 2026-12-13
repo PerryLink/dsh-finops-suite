@@ -141,7 +141,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-套件当前版本：`0.1.5`（与 `package.json` 一致）。
+套件当前版本：`0.1.6`（与 `package.json` 一致）。
 
 ## 示例
 
@@ -161,7 +161,7 @@ node samples/quickstart/run.mjs
 
 ![dsh-finops-suite quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 截图记录（命令、时间、输出 SHA-256）见 `screenshots.json`。
 
@@ -326,7 +326,7 @@ pnpm check             # node scripts/check.mjs（查 registry，CI 用）
 
 五语 README：`README.md` 是中文源，`README-en.md` / `README-es.md` / `README-pt.md` / `README-hi.md` 同步。
 
-当前版本：`0.1.5`（与 `package.json` 一致）。历史本地验证（2026-11-02）：`node --test test/suite.test.mjs` 8 项通过，`node samples/quickstart/run.mjs --check` 与当时金标一致；2026-12-12 已按当前依赖重新生成金标，检查恢复通过。
+当前版本：`0.1.6`（与 `package.json` 一致）。历史本地验证（2026-11-02）：`node --test test/suite.test.mjs` 8 项通过，`node samples/quickstart/run.mjs --check` 与当时金标一致；2026-12-12 已按当前依赖重新生成金标，检查恢复通过。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

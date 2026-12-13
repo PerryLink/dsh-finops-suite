@@ -141,7 +141,7 @@ La suite solo instala estos miembros y no tiene superficie de herramientas propi
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-Versión actual de la suite: `0.1.5` (coincide con `package.json`).
+Versión actual de la suite: `0.1.6` (coincide con `package.json`).
 
 ## Ejemplo
 
@@ -161,7 +161,7 @@ La salida real está en el paso 3 de «Instalación en tres pasos». La captura 
 
 ![Salida real de terminal del quickstart de dsh-finops-suite](https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 Los metadatos de la captura (comando, hora, SHA-256 de la salida) están en `screenshots.json`.
 
@@ -326,7 +326,7 @@ Las figuras las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-asset
 
 README en cinco idiomas: `README.md` es la fuente en chino; `README-en.md`, `README-es.md`, `README-pt.md` y `README-hi.md` lo siguen.
 
-Versión actual: `0.1.5` (coincide con `package.json`). Verificación local histórica (2026-11-02): `node --test test/suite.test.mjs` pasó 8 tests y `node samples/quickstart/run.mjs --check` coincidía con el dorado de entonces; el dorado se regeneró con los pines actuales el 2026-12-12 y la comprobación vuelve a pasar.
+Versión actual: `0.1.6` (coincide con `package.json`). Verificación local histórica (2026-11-02): `node --test test/suite.test.mjs` pasó 8 tests y `node samples/quickstart/run.mjs --check` coincidía con el dorado de entonces; el dorado se regeneró con los pines actuales el 2026-12-12 y la comprobación vuelve a pasar.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 
