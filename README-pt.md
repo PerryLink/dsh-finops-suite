@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="Banner do dsh-finops-suite: o nome e a linha quatro membros, uma instalação, quatro versões exatas, um conjunto; à direita, um único conjunto de versões prende quatro linhas de membros — dsh-einvoice 0.3.2 (fatura eletrônica), dsh-bankrec 0.2.2 (conciliação bancária), dsh-ap-three-way 0.2.3 (three-way match) e dsh-travel-recon 0.2.2 (conciliação de viagens) —, cada linha com [manifest pin] e profile: enabled, fechado pela contagem 4/4 resolved">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-finops-suite: a ferramenta membro travel_match do dsh-travel-recon aberta na Web UI do DeepSeek Harness, com os argumentos de entrada e a saída">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): a suíte não tem superfície de ferramentas — os resultados vistos na Web UI vêm dos pacotes membros. Esta é a ferramenta membro <code>travel_match</code> do <code>dsh-travel-recon</code> após um three-way match real sobre o exemplo incluído: entrada <code>{}</code>, saída <code>match=2 exceptions=2</code>. A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-finops-suite
 
@@ -107,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.6
+   suite:    dsh-finops-suite 0.1.7
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -141,7 +142,7 @@ A suíte só instala estes membros e não tem superfície de ferramentas própri
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-Versão atual da suíte: `0.1.6` (igual a `package.json`).
+Versão atual da suíte: `0.1.7` (igual a `package.json`).
 
 ## Exemplo
 
@@ -326,7 +327,7 @@ As figuras são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-
 
 README em cinco idiomas: `README.md` é a fonte em chinês; `README-en.md`, `README-es.md`, `README-pt.md` e `README-hi.md` o acompanham.
 
-Versão atual: `0.1.6` (igual a `package.json`). Verificação local histórica (2026-11-02): `node --test test/suite.test.mjs` passou 8 testes e `node samples/quickstart/run.mjs --check` batia com o dourado da época; o dourado foi regenerado com os pins atuais em 2026-12-13 e a checagem volta a passar.
+Versão atual: `0.1.7` (igual a `package.json`). Verificação local histórica (2026-11-02): `node --test test/suite.test.mjs` passou 8 testes e `node samples/quickstart/run.mjs --check` batia com o dourado da época; o dourado foi regenerado com os pins atuais em 2026-12-13 e a checagem volta a passar.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

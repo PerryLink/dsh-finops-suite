@@ -1,6 +1,6 @@
 {
   "suite": "dsh-finops-suite",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "sample": "samples/quickstart/input/profile.json",
   "network": false,
   "profile": {

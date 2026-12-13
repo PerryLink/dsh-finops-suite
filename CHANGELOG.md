@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-finops-suite-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI. The suite is install-only and has no tool surface, so the card shows a genuine result from one of its pinned members: `travel_match` from `dsh-travel-recon`, after a real three-way travel match on the shipped member sample (`match=2 exceptions=2`). `capture.json`/`screenshots.json` record the capture as `real: true` with fixture, command, selectors and assertions; the generated hero banners and demo GIF stay in `docs/assets/` for external deep links. The quickstart golden file was regenerated for `0.1.7` (it embeds the suite version). No code/API change.
+
+
 ## [0.1.6] - 2026-12-13
 
 ### Fixed

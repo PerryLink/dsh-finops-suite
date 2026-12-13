@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-en-light.webp" width="100%" alt="dsh-finops-suite हीरो: नाम और पंक्ति चार सदस्य, एक इंस्टॉल, चार सटीक संस्करण, एक सेट; दाईं ओर एक ही संस्करण सेट चार सदस्य पंक्तियों को पकड़े हुए — dsh-einvoice 0.3.2 (ई-इनवॉइस), dsh-bankrec 0.2.2 (बैंक रिकंसिलिएशन), dsh-ap-three-way 0.2.3 (थ्री-वे मैच) और dsh-travel-recon 0.2.2 (ट्रैवल रिकंसिलिएशन) —, हर पंक्ति पर [manifest pin] और profile: enabled, अंत में 4/4 resolved गिनती">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-tool-card-2026-12-13.png" width="100%" alt="dsh-finops-suite का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में सदस्य टूल dsh-travel-recon का travel_match खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट के साथ">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): सूट की अपनी कोई टूल सतह नहीं है — Web UI में दिखने वाले टूल परिणाम सदस्य पैकेजों से आते हैं। यह सदस्य <code>dsh-travel-recon</code> के <code>travel_match</code> का वास्तविक रेंडर है, जो बंडल किए नमूने पर थ्री-वे मैच चलाने के बाद आया: इनपुट <code>{}</code>, आउटपुट <code>match=2 exceptions=2</code>। सत्र वास्तविक टूल आउटपुट से बना fixture है जिसे होस्ट ने पढ़कर रेंडर किया, कोई मॉकअप नहीं।</sub>
 
 # dsh-finops-suite
 
@@ -107,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.6
+   suite:    dsh-finops-suite 0.1.7
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -141,7 +142,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-सूट का वर्तमान संस्करण: `0.1.6` (`package.json` से मेल खाता है)।
+सूट का वर्तमान संस्करण: `0.1.7` (`package.json` से मेल खाता है)।
 
 ## उदाहरण
 
@@ -326,7 +327,7 @@ pnpm check             # node scripts/check.mjs (रजिस्ट्री ज
 
 पाँच भाषाओं के README: `README.md` चीनी स्रोत है; `README-en.md`, `README-es.md`, `README-pt.md` और `README-hi.md` उसका अनुसरण करते हैं।
 
-वर्तमान संस्करण: `0.1.6` (`package.json` से मेल खाता है)। ऐतिहासिक लोकल सत्यापन (2026-11-02): `node --test test/suite.test.mjs` में 8 टेस्ट पास हुए और `node samples/quickstart/run.mjs --check` उस समय के गोल्डन से मेल खाता था; 2026-12-13 को वर्तमान pins के साथ गोल्डन फिर बनाया गया और जाँच फिर पास होती है।
+वर्तमान संस्करण: `0.1.7` (`package.json` से मेल खाता है)। ऐतिहासिक लोकल सत्यापन (2026-11-02): `node --test test/suite.test.mjs` में 8 टेस्ट पास हुए और `node samples/quickstart/run.mjs --check` उस समय के गोल्डन से मेल खाता था; 2026-12-13 को वर्तमान pins के साथ गोल्डन फिर बनाया गया और जाँच फिर पास होती है।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

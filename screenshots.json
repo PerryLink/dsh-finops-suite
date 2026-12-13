@@ -12,5 +12,39 @@
     "log_sha256": "0789228d0f1356398b2d5c20a4e65c122f02ab0da13fa46ee0ca4963ca51e6e6",
     "image_sha256": "9f804dd53746624f8275bdadbedfeb19d4fa5a917723482b003f9c2c60cb63ba",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-finops-suite-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-finops-suite real tool-result card: the member tool travel_match from dsh-travel-recon expanded in the DeepSeek Harness Web UI",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the member tool travel_match (package dsh-travel-recon, installed by this suite) after a genuine three-way travel match on the shipped sample — match=2, exceptions=2. Not a mockup.",
+    "real": true,
+    "illustrative": false,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T12:05:00Z",
+    "viewport": "1440x900",
+    "session_id": "toolview-finops-20261213",
+    "session_fixture_sha256": "1f7324b0bf8fe1e904bda0148528790abaebaeb7f7f398297b4e86b90b151f7c",
+    "session_spec": "recorded under realCaptures[0].session_spec in capture.json",
+    "tool": "travel_match",
+    "tool_package": "dsh-travel-recon",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-finops-20261213 travel_match docs/assets/dsh-finops-suite-tool-card-2026-12-13.png capture-facts.json",
+    "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+    "selectors": {
+      "tool_card": "[data-tool=\"travel_match\"]",
+      "card_state_ok": "[data-tool=\"travel_match\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"travel_match\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"travel_match\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"travel_match\"",
+      "card output contains \"match=2 exceptions=2\"",
+      "the session cwd is the dsh-finops-suite repo root; the expanded card belongs to the member tool dsh-travel-recon / travel_match"
+    ],
+    "image_sha256": "8a86a4ee516d896c7617bab9fb6a7b3259bea8b8e072cad43a192cb3b68f48d9",
+    "image_bytes": 103505
   }
 ]

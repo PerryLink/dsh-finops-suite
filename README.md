@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-hero-zh-light.webp" width="100%" alt="dsh-finops-suite 横幅：左侧一句话「一条命令装齐财务运营四件套，四个成员锁在同一组精确版本」；右侧一根同一组精确版本梁夹住四行成员——dsh-einvoice 0.3.2（电子发票）、dsh-bankrec 0.2.2（银行对账）、dsh-ap-three-way 0.2.3（三单匹配）、dsh-travel-recon 0.2.2（差旅对账），每行标出 [manifest pin] 与 profile: enabled，底部 4/4 resolved 与 profile 4/4 行已启用">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-tool-card-2026-12-13.png" width="100%" alt="dsh-finops-suite 真实工具结果卡片：DeepSeek Harness Web UI 中套件成员 dsh-travel-recon 的 travel_match 工具调用展开后的输入参数与输出">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：套件本身没有工具面，Web UI 里能看到的工具结果来自成员包——本图是成员 <code>dsh-travel-recon</code> 的 <code>travel_match</code> 对自带样例做差旅三单匹配后的真实渲染：输入 <code>{}</code>，输出 <code>match=2 exceptions=2</code>。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-finops-suite
 
@@ -107,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.6
+   suite:    dsh-finops-suite 0.1.7
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -141,7 +142,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-套件当前版本：`0.1.6`（与 `package.json` 一致）。
+套件当前版本：`0.1.7`（与 `package.json` 一致）。
 
 ## 示例
 
@@ -322,11 +323,11 @@ pnpm check             # node scripts/check.mjs（查 registry，CI 用）
 | `docs/assets/` | 配图（hero 与结构图）与 quickstart 截图 |
 | `cordis.patch.yml` | 成员装配面（四行 `insert`） |
 
-配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成：`python scripts/gen-readme-assets.py` 会输出 `docs/assets/dsh-finops-suite-hero-{zh,en}-{light,dark}.webp`（1440×576 横幅，四张）与 `docs/assets/dsh-finops-suite-flow-v5-{light,dark}.svg`（1100×660 结构图，矢量，五语共用）；旧版单图 `dsh-finops-suite-flow.svg` 保留不动。脚本可重复执行。
+配图分两类：**五语 README 的 hero 已换成真实工具结果卡片截图** `docs/assets/dsh-finops-suite-tool-card-2026-12-13.png`——套件本身没有工具面（install-only），图中是成员 `dsh-travel-recon` 的 `travel_match` 在自带样例上做差旅三单匹配的真实结果（`match=2 exceptions=2`），由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造会话、再经 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图；其余程序生成的横幅与结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 产出：`python scripts/gen-readme-assets.py` 会输出 `docs/assets/dsh-finops-suite-hero-{zh,en}-{light,dark}.webp`（1440×576 横幅，四张）与 `docs/assets/dsh-finops-suite-flow-v5-{light,dark}.svg`（1100×660 结构图，矢量，五语共用），旧版单图 `dsh-finops-suite-flow.svg` 保留不动，脚本可重复执行。
 
 五语 README：`README.md` 是中文源，`README-en.md` / `README-es.md` / `README-pt.md` / `README-hi.md` 同步。
 
-当前版本：`0.1.6`（与 `package.json` 一致）。历史本地验证（2026-11-02）：`node --test test/suite.test.mjs` 8 项通过，`node samples/quickstart/run.mjs --check` 与当时金标一致；2026-12-13 已按当前依赖重新生成金标，检查恢复通过。
+当前版本：`0.1.7`（与 `package.json` 一致）。历史本地验证（2026-11-02）：`node --test test/suite.test.mjs` 8 项通过，`node samples/quickstart/run.mjs --check` 与当时金标一致；2026-12-13 已按当前依赖重新生成金标，检查恢复通过。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 
