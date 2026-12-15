@@ -8,7 +8,7 @@
 
 # dsh-finops-suite
 
-Current version `0.1.7`.
+Current version `0.1.8`.
 
 **Install the four finance-ops packages in one command — then verify every member version resolves.**
 
@@ -110,7 +110,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.7
+   suite:    dsh-finops-suite 0.1.8
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -144,7 +144,7 @@ The suite only installs these members; it has no tool surface of its own. Versio
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-Current suite version: `0.1.7` (matches `package.json`).
+Current suite version: `0.1.8` (matches `package.json`).
 
 ## Example
 
@@ -329,7 +329,7 @@ The figures come in two kinds. The **five-language README hero is now a REAL too
 
 Five-language READMEs: `README.md` is the Chinese source; `README-en.md`, `README-es.md`, `README-pt.md` and `README-hi.md` follow it.
 
-Current version: `0.1.7` (matches `package.json`). Historical local verification (2026-11-02): `node --test test/suite.test.mjs` passed 8 tests and `node samples/quickstart/run.mjs --check` matched the golden file of that time; the golden file was regenerated against the current pins on 2026-12-13 and the check passes again.
+Current version: `0.1.8` (matches `package.json`). Historical local verification (2026-11-02): `node --test test/suite.test.mjs` passed 8 tests and `node samples/quickstart/run.mjs --check` matched the golden file of that time; the golden file was regenerated against the current pins on 2026-12-13 and the check passes again.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

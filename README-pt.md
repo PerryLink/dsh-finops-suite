@@ -108,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.7
+   suite:    dsh-finops-suite 0.1.8
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -142,7 +142,7 @@ A suíte só instala estes membros e não tem superfície de ferramentas própri
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-Versão atual da suíte: `0.1.7` (igual a `package.json`).
+Versão atual da suíte: `0.1.8` (igual a `package.json`).
 
 ## Exemplo
 
@@ -327,7 +327,7 @@ As figuras são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-
 
 README em cinco idiomas: `README.md` é a fonte em chinês; `README-en.md`, `README-es.md`, `README-pt.md` e `README-hi.md` o acompanham.
 
-Versão atual: `0.1.7` (igual a `package.json`). Verificação local histórica (2026-11-02): `node --test test/suite.test.mjs` passou 8 testes e `node samples/quickstart/run.mjs --check` batia com o dourado da época; o dourado foi regenerado com os pins atuais em 2026-12-13 e a checagem volta a passar.
+Versão atual: `0.1.8` (igual a `package.json`). Verificação local histórica (2026-11-02): `node --test test/suite.test.mjs` passou 8 testes e `node samples/quickstart/run.mjs --check` batia com o dourado da época; o dourado foi regenerado com os pins atuais em 2026-12-13 e a checagem volta a passar.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 
