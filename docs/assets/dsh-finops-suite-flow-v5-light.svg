@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" role="img" aria-labelledby="title desc">
 <title id="title">dsh-finops-suite structure: a three-step staircase to one 4/4 verdict</title>
-<desc id="desc">A staircase, not a row of arrowed boxes. Three ascending treads are the three gates the suite must pass, and the tall panel on the right is the landing platform where the verdict is printed. The cluster at the top left is the only input: package.json (four exact pins), cordis.patch.yml (four insert rows) and the synthetic samples/quickstart/input/profile.json (four enabled rows). Step 1 checks that both manifests and the bundle patch are readable; its failure code is E_SUITE_MANIFEST_MISSING. Step 2 checks that the patch rows and the dependency pins name the same four members, with id equal to name and no duplicates; its failure code is E_SUITE_PATCH_MISMATCH. Step 3 checks that every member resolves at its pin, whether the version comes from node_modules or from the manifest pin, and that the profile row carries the same version; its failure code is E_SUITE_VERSION_MISMATCH. The risers between treads are the only arrows: a gate is climbed, not skipped. The landing prints 4/4 resolved for dsh-einvoice, dsh-bankrec, dsh-ap-three-way, dsh-travel-recon at 0.2.0-alpha.11, 0.1.0-alpha.16, 0.1.0-alpha.11, 0.1.0-alpha.13, with network false, zero writes, zero tools and zero config keys. Every name, version and count is read from the checked-in manifests.</desc>
+<desc id="desc">A staircase, not a row of arrowed boxes. Three ascending treads are the three gates the suite must pass, and the tall panel on the right is the landing platform where the verdict is printed. The cluster at the top left is the only input: package.json (four exact pins), cordis.patch.yml (four insert rows) and the synthetic samples/quickstart/input/profile.json (four enabled rows). Step 1 checks that both manifests and the bundle patch are readable; its failure code is E_SUITE_MANIFEST_MISSING. Step 2 checks that the patch rows and the dependency pins name the same four members, with id equal to name and no duplicates; its failure code is E_SUITE_PATCH_MISMATCH. Step 3 checks that every member resolves at its pin, whether the version comes from node_modules or from the manifest pin, and that the profile row carries the same version; its failure code is E_SUITE_VERSION_MISMATCH. The risers between treads are the only arrows: a gate is climbed, not skipped. The landing prints 4/4 resolved for dsh-einvoice, dsh-bankrec, dsh-ap-three-way, dsh-travel-recon at 0.3.2, 0.2.2, 0.2.3, 0.2.2, with network false, zero writes, zero tools and zero config keys. Every name, version and count is read from the checked-in manifests.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#f9f6fd"/><stop offset="1" stop-color="#e4eaf8"/></linearGradient>
 <filter id="soft" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2b2440" flood-opacity="0.13"/></filter>
@@ -13,8 +13,8 @@
 <text x="58" y="46" fill="#4B67B4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700" letter-spacing="1">INSTALL-ONLY BUNDLE · 4 MEMBERS</text>
 <text x="44" y="84" fill="#141419" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="30" font-weight="700">dsh-finops-suite</text>
 <text x="44" y="108" fill="#4d5261" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="13.5">One install pins four finance members; the suite is done only at 4/4.</text>
-<rect x="907" y="28" width="149" height="26" rx="13" fill="#ece7f9"/>
-<text x="921" y="46" fill="#4B67B4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">suite 0.1.0-alpha.11</text>
+<rect x="961" y="28" width="95" height="26" rx="13" fill="#ece7f9"/>
+<text x="975.45" y="46" fill="#4B67B4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">suite 0.1.7</text>
 <text x="1056" y="84" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">3 gates · 4 members · 1 verdict</text>
 <text x="1056" y="108" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">reads 3 files · writes 0 · network: false</text>
 <line x1="44" y1="126" x2="1056" y2="126" stroke="#e7e4f0" stroke-width="1" opacity="0.8"/>
@@ -68,32 +68,32 @@
 <circle cx="776" cy="273" r="8" fill="#eaf6ee" stroke="#15803d" stroke-width="1.5"/>
 <path d="M771 273 l4 4 l8 -9" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="794" y="277" fill="#141419" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="13">dsh-einvoice</text>
-<text x="1034" y="277" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.2.0-alpha.11</text>
+<text x="1034" y="277" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.3.2</text>
 <text x="794" y="295" fill="#8f94a4" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="11">manifest pin · profile enabled</text>
 <circle cx="776" cy="315" r="8" fill="#eaf6ee" stroke="#15803d" stroke-width="1.5"/>
 <path d="M771 315 l4 4 l8 -9" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="794" y="319" fill="#141419" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="13">dsh-bankrec</text>
-<text x="1034" y="319" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.1.0-alpha.16</text>
+<text x="1034" y="319" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.2.2</text>
 <text x="794" y="337" fill="#8f94a4" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="11">manifest pin · profile enabled</text>
 <circle cx="776" cy="357" r="8" fill="#eaf6ee" stroke="#15803d" stroke-width="1.5"/>
 <path d="M771 357 l4 4 l8 -9" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="794" y="361" fill="#141419" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="13">dsh-ap-three-way</text>
-<text x="1034" y="361" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.1.0-alpha.11</text>
+<text x="1034" y="361" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.2.3</text>
 <text x="794" y="379" fill="#8f94a4" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="11">manifest pin · profile enabled</text>
 <circle cx="776" cy="399" r="8" fill="#eaf6ee" stroke="#15803d" stroke-width="1.5"/>
 <path d="M771 399 l4 4 l8 -9" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="794" y="403" fill="#141419" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="13">dsh-travel-recon</text>
-<text x="1034" y="403" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.1.0-alpha.13</text>
+<text x="1034" y="403" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.2.2</text>
 <text x="794" y="421" fill="#8f94a4" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="11">manifest pin · profile enabled</text>
 <line x1="762" y1="438" x2="1034" y2="438" stroke="#e7e4f0" stroke-width="1"/>
 <text x="762" y="458" fill="#4d5261" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">network: false</text>
 <text x="762" y="476" fill="#4d5261" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">writes: 0 · reads: 3 files</text>
 <text x="762" y="494" fill="#4d5261" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">tools: 0 · config keys: 0</text>
-<text x="762" y="516" fill="#4B67B4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">dsh-finops-suite 0.1.0-alpha.11</text>
+<text x="762" y="516" fill="#4B67B4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">dsh-finops-suite 0.1.7</text>
 <text x="762" y="534" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">profile: finops-demo · 4/4 rows</text>
 <rect x="754" y="550" width="288" height="28" rx="12" fill="#fdf3e9" stroke="#b45309" stroke-width="1"/>
 <text x="768" y="568" fill="#b45309" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">fail closed on any drift</text>
 <text x="44" y="626" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">src/members.mjs · readManifest → inspectMembers</text>
 <text x="520" y="626" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">4 inserts == 4 pins</text>
-<text x="1056" y="626" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">dsh-finops-suite 0.1.0-alpha.11 · 3 codes · 0 tools</text>
+<text x="1056" y="626" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">dsh-finops-suite 0.1.7 · 3 codes · 0 tools</text>
 </svg>
