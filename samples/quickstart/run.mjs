@@ -51,7 +51,7 @@ function buildResult() {
       profile_row: row.enabled === false ? 'disabled' : 'enabled',
     }
   })
-  const enabled = members.filter((member) => member.profile_row === 'enabled').length
+  const summary = summarizeMembers(members)
   return {
     suite: suite.name,
     version: suite.version,
@@ -61,11 +61,22 @@ function buildResult() {
       name: String(profile.profile ?? 'unknown'),
       kind: String(profile.kind ?? 'synthetic'),
       rows: members.length,
-      enabled,
-      missing: missing.length,
+      enabled: summary.enabled,
+      missing: summary.missing,
     },
     members,
-    summary: { members: members.length, resolved: members.length, ok: missing.length === 0 },
+    summary: summary.summary,
+  }
+}
+
+/** Compute the enabled/missing counts and summary.ok used by the quickstart. */
+export function summarizeMembers(members) {
+  const enabled = members.filter((member) => member.profile_row === 'enabled').length
+  const missing = members.filter((member) => member.profile_row === 'missing').length
+  return {
+    enabled,
+    missing,
+    summary: { members: members.length, resolved: enabled, ok: missing === 0 && enabled === members.length },
   }
 }
 
@@ -113,10 +124,12 @@ function main() {
   }
 }
 
-try {
-  main()
-} catch (error) {
-  if (error instanceof SuiteError) console.error(`quickstart failed: ${error.message}`)
-  else console.error(`quickstart failed: ${error instanceof Error ? error.message : String(error)}`)
-  process.exitCode = 1
+if (process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    main()
+  } catch (error) {
+    if (error instanceof SuiteError) console.error(`quickstart failed: ${error.message}`)
+    else console.error(`quickstart failed: ${error instanceof Error ? error.message : String(error)}`)
+    process.exitCode = 1
+  }
 }

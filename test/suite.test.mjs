@@ -7,6 +7,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { inspectMembers, readManifest } from '../src/members.mjs'
+import { summarizeMembers } from '../samples/quickstart/run.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
@@ -108,4 +109,14 @@ test('installed member at another version raises E_SUITE_VERSION_MISMATCH', asyn
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
+})
+
+test('quickstart summary treats a disabled member as not ok', () => {
+  const enabled = summarizeMembers([{ id: 'a', profile_row: 'enabled' }, { id: 'b', profile_row: 'enabled' }])
+  assert.equal(enabled.summary.ok, true)
+  assert.equal(enabled.summary.resolved, 2)
+  const disabled = summarizeMembers([{ id: 'a', profile_row: 'enabled' }, { id: 'b', profile_row: 'disabled' }])
+  assert.equal(disabled.summary.ok, false)
+  assert.equal(disabled.summary.resolved, 1)
+  assert.equal(disabled.missing, 0)
 })
