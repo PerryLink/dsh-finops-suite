@@ -108,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.8
+   suite:    dsh-finops-suite 0.1.9
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -142,7 +142,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-सूट का वर्तमान संस्करण: `0.1.8` (`package.json` से मेल खाता है)।
+सूट का वर्तमान संस्करण: `0.1.9` (`package.json` से मेल खाता है)।
 
 ## उदाहरण
 
@@ -327,7 +327,7 @@ pnpm check             # node scripts/check.mjs (रजिस्ट्री ज
 
 पाँच भाषाओं के README: `README.md` चीनी स्रोत है; `README-en.md`, `README-es.md`, `README-pt.md` और `README-hi.md` उसका अनुसरण करते हैं।
 
-वर्तमान संस्करण: `0.1.8` (`package.json` से मेल खाता है)। ऐतिहासिक लोकल सत्यापन (2026-11-02): `node --test test/suite.test.mjs` में 8 टेस्ट पास हुए और `node samples/quickstart/run.mjs --check` उस समय के गोल्डन से मेल खाता था; 2026-12-13 को वर्तमान pins के साथ गोल्डन फिर बनाया गया और जाँच फिर पास होती है।
+वर्तमान संस्करण: `0.1.9` (`package.json` से मेल खाता है)। ऐतिहासिक लोकल सत्यापन (2026-11-02): `node --test test/suite.test.mjs` में 8 टेस्ट पास हुए और `node samples/quickstart/run.mjs --check` उस समय के गोल्डन से मेल खाता था; 2026-12-13 को वर्तमान pins के साथ गोल्डन फिर बनाया गया और जाँच फिर पास होती है।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

@@ -14,7 +14,7 @@
 <text x="44" y="84" fill="#141419" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="30" font-weight="700">dsh-finops-suite</text>
 <text x="44" y="108" fill="#4d5261" font-family="'Microsoft YaHei','Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="13.5">One install pins four finance members; the suite is done only at 4/4.</text>
 <rect x="961" y="28" width="95" height="26" rx="13" fill="#ece7f9"/>
-<text x="975.45" y="46" fill="#4B67B4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">suite 0.1.7</text>
+<text x="975.45" y="46" fill="#4B67B4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">suite 0.1.9</text>
 <text x="1056" y="84" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">3 gates · 4 members · 1 verdict</text>
 <text x="1056" y="108" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">reads 3 files · writes 0 · network: false</text>
 <line x1="44" y1="126" x2="1056" y2="126" stroke="#e7e4f0" stroke-width="1" opacity="0.8"/>
@@ -89,11 +89,11 @@
 <text x="762" y="458" fill="#4d5261" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">network: false</text>
 <text x="762" y="476" fill="#4d5261" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">writes: 0 · reads: 3 files</text>
 <text x="762" y="494" fill="#4d5261" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">tools: 0 · config keys: 0</text>
-<text x="762" y="516" fill="#4B67B4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">dsh-finops-suite 0.1.7</text>
+<text x="762" y="516" fill="#4B67B4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">dsh-finops-suite 0.1.9</text>
 <text x="762" y="534" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">profile: finops-demo · 4/4 rows</text>
 <rect x="754" y="550" width="288" height="28" rx="12" fill="#fdf3e9" stroke="#b45309" stroke-width="1"/>
 <text x="768" y="568" fill="#b45309" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" font-weight="700">fail closed on any drift</text>
 <text x="44" y="626" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">src/members.mjs · readManifest → inspectMembers</text>
 <text x="520" y="626" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">4 inserts == 4 pins</text>
-<text x="1056" y="626" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">dsh-finops-suite 0.1.7 · 3 codes · 0 tools</text>
+<text x="1056" y="626" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">dsh-finops-suite 0.1.9 · 3 codes · 0 tools</text>
 </svg>
