@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import os from 'node:os'
@@ -11,6 +11,7 @@ import { summarizeMembers } from '../samples/quickstart/run.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
+const finClose = JSON.parse(readFileSync(path.join(root, 'fin-close.json'), 'utf8'))
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -119,4 +120,56 @@ test('quickstart summary treats a disabled member as not ok', () => {
   assert.equal(disabled.summary.ok, false)
   assert.equal(disabled.summary.resolved, 1)
   assert.equal(disabled.missing, 0)
+})
+
+test('npm dependencies stay exact and never carry the GitHub addon', () => {
+  const deps = Object.entries(pkg.dependencies || {})
+  assert.equal(deps.length, 4, 'the npm suite must keep exactly four members')
+  for (const [id, spec] of deps) {
+    assert.match(spec, /^\d+\.\d+\.\d+$/, `${id} must be an exact npm version`)
+  }
+  assert.equal('dsh-fin-statement' in (pkg.dependencies || {}), false, 'fin-close must stay out of npm dependencies')
+})
+
+test('fin-close pin is a fixed GitHub commit with a separate version table', () => {
+  assert.equal(finClose.schema, 'dsh-finops-suite/fin-close/v1')
+  assert.equal(finClose.addon.id, 'dsh-fin-statement')
+  assert.match(finClose.addon.version, /^\d+\.\d+\.\d+$/)
+  assert.match(finClose.addon.spec, /^github:PerryLink\/dsh-fin-statement#[0-9a-f]{40}$/)
+  assert.equal(finClose.addon.spec.includes(pkg.version), false)
+  assert.match(finClose.not_a_dependency_reason, /blockExoticSubdeps|ERR_PNPM_EXOTIC_SUBDEP/)
+})
+
+test('fin-close files ship and docs state 4 npm + 1 GitHub', () => {
+  for (const entry of ['FIN-CLOSE.md', 'fin-close.json', 'install-fin-close.sh', 'install-fin-close.ps1']) {
+    assert.ok(pkg.files.includes(entry), `files[] lacks ${entry}`)
+    assert.ok(existsSync(path.join(root, entry)), `${entry} missing`)
+  }
+  const doc = readFileSync(path.join(root, 'FIN-CLOSE.md'), 'utf8')
+  assert.match(doc, /5 件套 = 4 npm \+ 1 GitHub/)
+  assert.match(doc, /不是 npm 5 成员套件/)
+  assert.ok(doc.includes(finClose.addon.spec), 'FIN-CLOSE.md must carry the pinned spec')
+  assert.match(doc, /ERR_PNPM_EXOTIC_SUBDEP/)
+  const readme = readFileSync(path.join(root, 'README.md'), 'utf8')
+  assert.match(readme, /fin-close/i)
+  assert.ok(readme.includes('dsh-fin-statement'))
+  assert.match(readme, /GitHub/)
+})
+
+test('install-fin-close.sh dry-run prints both pinned commands', () => {
+  const result = spawnSync('bash', ['install-fin-close.sh', '--profile', 'suite-test', '--dry-run'], { cwd: root, encoding: 'utf8' })
+  if (result.error && result.error.code === 'ENOENT') return
+  assert.equal(result.status, 0, result.stderr)
+  assert.ok(result.stdout.includes(`dsh-finops-suite@${pkg.version}`), result.stdout)
+  assert.ok(result.stdout.includes(finClose.addon.spec), result.stdout)
+  assert.match(result.stdout, /dry run: no commands were executed/)
+})
+
+test('install-fin-close.ps1 dry-run prints both pinned commands', () => {
+  const result = spawnSync('pwsh', ['-NoProfile', '-File', 'install-fin-close.ps1', '-Profile', 'suite-test', '-DryRun'], { cwd: root, encoding: 'utf8' })
+  if (result.error && result.error.code === 'ENOENT') return
+  assert.equal(result.status, 0, result.stderr)
+  assert.ok(result.stdout.includes(`dsh-finops-suite@${pkg.version}`), result.stdout)
+  assert.ok(result.stdout.includes(finClose.addon.spec), result.stdout)
+  assert.match(result.stdout, /dry run: no commands were executed/)
 })

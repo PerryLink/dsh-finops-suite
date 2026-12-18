@@ -8,7 +8,7 @@
 
 # dsh-finops-suite
 
-Current version `0.1.9`.
+Current version `0.2.0`.
 
 **Install the four finance-ops packages in one command — then verify every member version resolves.**
 
@@ -40,7 +40,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
 ## What it is
 
-`dsh-finops-suite` installs all four finance-ops packages in one go: e-invoicing (`dsh-einvoice`), bank reconciliation (`dsh-bankrec`), three-way match (`dsh-ap-three-way`) and travel reconciliation (`dsh-travel-recon`). `package.json#dependencies` pins the four members to exact versions, and `cordis.patch.yml` inserts the four member rows into the profile. After install, run the bundled offline sample: the terminal prints each member, its pinned version and how it resolved — 4/4 resolved means the set is complete. The suite is an **install-only bundle**: no tool surface, no configuration keys, no documents read, no model call, no network, no files written. The real invoices, statements, match rows and travel claims are handled by the four members' own tools.
+`dsh-finops-suite` installs all four finance-ops packages in one go: e-invoicing (`dsh-einvoice`), bank reconciliation (`dsh-bankrec`), three-way match (`dsh-ap-three-way`) and travel reconciliation (`dsh-travel-recon`). `package.json#dependencies` pins the four members to exact versions, and `cordis.patch.yml` inserts the four member rows into the profile. After install, run the bundled offline sample: the terminal prints each member, its pinned version and how it resolved — 4/4 resolved means the set is complete. The suite is an **install-only bundle**: no tool surface, no configuration keys, no documents read, no model call, no network, no files written. The real invoices, statements, match rows and travel claims are handled by the four members' own tools. The optional fin-close fifth member `dsh-fin-statement` (three-statement tie-out and workpaper) is installed separately from a pinned GitHub commit, **not** as an npm dependency of this suite; see the fin-close section below.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-dark.svg">
@@ -110,7 +110,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.9
+   suite:    dsh-finops-suite 0.2.0
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -144,7 +144,18 @@ The suite only installs these members; it has no tool surface of its own. Versio
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-Current suite version: `0.1.9` (matches `package.json`).
+Current suite version: `0.2.0` (matches `package.json`).
+
+## fin-close fifth member (optional: 5-piece set = 4 npm + 1 GitHub)
+
+This npm suite still ships only the four members above. The fifth member, `dsh-fin-statement` (three-statement tie-out and workpaper, pinned at `0.2.1`), is **not** in `package.json#dependencies` and is not installed by the suite itself. A bundled script installs it into the same profile from a fixed GitHub commit:
+
+```sh
+./install-fin-close.sh --profile <profile>
+./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
+```
+
+The script runs `dsh plugin --profile <profile> add dsh-finops-suite@0.2.0` first, then `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. `fin-close.json` is the only pin table for the fifth member (version `0.2.1` and the commit above). Do **not** add it to `dependencies`: pnpm 12's default `blockExoticSubdeps` rejects a git dependency in an npm package's subdependencies (`ERR_PNPM_EXOTIC_SUBDEP`), which would make an uninstallable suite. Make sure the commit is visible on GitHub before installing. **This is not a 5-member npm suite.** Details: [FIN-CLOSE.md](FIN-CLOSE.md).
 
 ## Example
 
@@ -329,7 +340,7 @@ The figures come in two kinds. The **five-language README hero is now a REAL too
 
 Five-language READMEs: `README.md` is the Chinese source; `README-en.md`, `README-es.md`, `README-pt.md` and `README-hi.md` follow it.
 
-Current version: `0.1.9` (matches `package.json`). Historical local verification (2026-11-02): `node --test test/suite.test.mjs` passed 8 tests and `node samples/quickstart/run.mjs --check` matched the golden file of that time; the golden file was regenerated against the current pins on 2026-12-13 and the check passes again.
+Current version: `0.2.0` (matches `package.json`). Local verification on 2026-12-18: `node --test test/suite.test.mjs` passed 14 tests, `node scripts/gate.mjs` passed 12 checks, and `samples/quickstart/run.mjs --check` matches the current golden file; the fin-close pin and scripts are documented in [FIN-CLOSE.md](FIN-CLOSE.md). Historical local verification (2026-11-02): 8 tests passed at that time; the golden file was regenerated against the current pins on 2026-12-13 and the check passes again.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

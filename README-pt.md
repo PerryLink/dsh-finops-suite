@@ -38,7 +38,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
 ## O que é
 
-`dsh-finops-suite` instala de uma vez os quatro pacotes de finanças e operações: fatura eletrônica (`dsh-einvoice`), conciliação bancária (`dsh-bankrec`), three-way match (`dsh-ap-three-way`) e conciliação de viagens (`dsh-travel-recon`). `package.json#dependencies` fixa os quatro membros em versões exatas e `cordis.patch.yml` insere as quatro linhas de membros no perfil. Depois de instalar, execute o exemplo offline incluído: o terminal mostra cada membro, sua versão fixada e de onde ela resolveu; 4/4 resolved significa que o conjunto está completo. A suíte é um **bundle somente de instalação**: sem superfície de ferramentas, sem chaves de configuração, sem ler documentos, sem chamada de modelo, sem rede e sem gravar arquivos. As faturas, extratos, linhas de three-way e despesas de viagem reais são tratados pelas ferramentas dos quatro membros.
+`dsh-finops-suite` instala de uma vez os quatro pacotes de finanças e operações: fatura eletrônica (`dsh-einvoice`), conciliação bancária (`dsh-bankrec`), three-way match (`dsh-ap-three-way`) e conciliação de viagens (`dsh-travel-recon`). `package.json#dependencies` fixa os quatro membros em versões exatas e `cordis.patch.yml` insere as quatro linhas de membros no perfil. Depois de instalar, execute o exemplo offline incluído: o terminal mostra cada membro, sua versão fixada e de onde ela resolveu; 4/4 resolved significa que o conjunto está completo. A suíte é um **bundle somente de instalação**: sem superfície de ferramentas, sem chaves de configuração, sem ler documentos, sem chamada de modelo, sem rede e sem gravar arquivos. As faturas, extratos, linhas de three-way e despesas de viagem reais são tratados pelas ferramentas dos quatro membros. O quinto membro opcional fin-close `dsh-fin-statement` (tie-out das três demonstrações e workpaper) é instalado separadamente a partir de um commit fixo do GitHub, **não** como dependência npm desta suíte; veja a seção fin-close.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-dark.svg">
@@ -108,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.9
+   suite:    dsh-finops-suite 0.2.0
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -142,7 +142,18 @@ A suíte só instala estes membros e não tem superfície de ferramentas própri
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-Versão atual da suíte: `0.1.9` (igual a `package.json`).
+Versão atual da suíte: `0.2.0` (igual a `package.json`).
+
+## Quinto membro fin-close (opcional: 5 peças = 4 npm + 1 GitHub)
+
+Esta suíte npm continua instalando apenas os quatro membros acima. O quinto, `dsh-fin-statement` (tie-out das três demonstrações e workpaper, fixado em `0.2.1`), **não** está em `package.json#dependencies` e não é instalado pela suíte. Um script incluído o instala no mesmo perfil a partir de um commit fixo do GitHub:
+
+```sh
+./install-fin-close.sh --profile <profile>
+./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
+```
+
+O script executa primeiro `dsh plugin --profile <profile> add dsh-finops-suite@0.2.0` e depois `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. `fin-close.json` é a única tabela de pins do quinto membro (versão `0.2.1` e o commit acima). **Não** o adicione a `dependencies`: o padrão `blockExoticSubdeps` do pnpm 12 rejeita uma dependência git nas subdependências de um pacote npm (`ERR_PNPM_EXOTIC_SUBDEP`), o que produziria uma suíte impossível de instalar. Confirme que o commit está visível no GitHub antes de instalar. **Não é uma suíte npm de 5 membros.** Detalhes: [FIN-CLOSE.md](FIN-CLOSE.md).
 
 ## Exemplo
 
@@ -327,7 +338,7 @@ As figuras são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-
 
 README em cinco idiomas: `README.md` é a fonte em chinês; `README-en.md`, `README-es.md`, `README-pt.md` e `README-hi.md` o acompanham.
 
-Versão atual: `0.1.9` (igual a `package.json`). Verificação local histórica (2026-11-02): `node --test test/suite.test.mjs` passou 8 testes e `node samples/quickstart/run.mjs --check` batia com o dourado da época; o dourado foi regenerado com os pins atuais em 2026-12-13 e a checagem volta a passar.
+Versão atual: `0.2.0` (igual a `package.json`). Verificação local em 2026-12-18: `node --test test/suite.test.mjs` passou 14 testes, `node scripts/gate.mjs` passou 12 verificações e `node samples/quickstart/run.mjs --check` coincide com o dourado atual; o pin e os scripts do fin-close estão em [FIN-CLOSE.md](FIN-CLOSE.md). Verificação local histórica (2026-11-02): na época passaram 8 testes; o dourado foi regenerado com os pins atuais em 2026-12-13 e a checagem volta a passar.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

@@ -20,11 +20,23 @@
 - **原因**：在同一个 profile 里单独升级过某个成员，或 `node_modules` 里残留了旧版本；suite 承诺的是固定的一组成员版本。
 - **动作**：删除该 profile 下的 `node_modules`，重新安装 suite；如果确实需要新成员版本，等套件发布新的固定版本，不要只升成员。
 
+## 4. 第五件 `dsh-fin-statement` 装不上（`ERR_PNPM_EXOTIC_SUBDEP`）
+
+- **症状**：安装 `dsh-finops-suite` 时 pnpm 报 `Exotic dependency "dsh-fin-statement" (resolved via git-repository) is not allowed in subdependencies when blockExoticSubdeps is enabled`（`ERR_PNPM_EXOTIC_SUBDEP`）。
+- **原因**：有人把 `github:PerryLink/dsh-fin-statement#<commit>` 加进了本套件 `package.json` 的 `dependencies`。pnpm 12 默认开启 `blockExoticSubdeps`，拒绝 npm 包子依赖里的 git / tarball / 本地依赖；npm 上 `dsh-fin-statement` 仍为 404。`dsh-finops-suite` 0.2.0 起保持 4 个 npm 成员，不再把第五件放进 `dependencies`。
+- **动作**：安装本套件的 4 成员 npm 包，然后**单独**用 `./install-fin-close.sh --profile <profile>`（或 `.ps1`）安装第五件；不要修改 `dependencies` 来“补”第五件。若是在定制套件，请把该 git 依赖移出 `dependencies`（可作为 profile 顶层依赖），或明确关闭 `blockExoticSubdeps` 并自行承担风险。
+
+## 5. fin-close 脚本找不到第五件（commit / GitHub 不可达）
+
+- **症状**：`./install-fin-close.sh --profile <profile>` 的第二条命令失败，报 `dsh-fin-statement` 的 git 依赖无法解析，或找不到 `install-fin-close.sh` / `fin-close.json`。
+- **原因**：`fin-close.json` 中固定的 GitHub commit 尚未 push 到 GitHub（或仓库不可达）；或者从错误的目录运行脚本，导致读不到相邻的 `fin-close.json` / `package.json`。
+- **动作**：确认 `fin-close.json#addon.spec` 中的 commit 已在 `https://github.com/PerryLink/dsh-fin-statement` 可见，并从套件包根目录（同时能看到 `package.json` 与 `fin-close.json`）运行脚本；脚本不会改 `dependencies`，第一件（4 成员 npm 套件）可独立安装。
+
 ## 还不行
 
 ```sh
 node samples/quickstart/run.mjs --check     # 自带样例必须通过
-node --test test/suite.test.mjs             # 8 项测试
+node --test test/suite.test.mjs             # 14 项测试
 ```
 
 仍失败时请在 <https://github.com/PerryLink/dsh-finops-suite/issues> 附上：包版本、Node 版本、最小合成输入、完整报错那一行。

@@ -38,7 +38,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
 ## यह क्या है
 
-`dsh-finops-suite` वित्त-संचालन के चारों पैकेज एक साथ इंस्टॉल करती है: ई-इनवॉइस (`dsh-einvoice`), बैंक रिकंसिलिएशन (`dsh-bankrec`), थ्री-वे मैच (`dsh-ap-three-way`) और ट्रैवल रिकंसिलिएशन (`dsh-travel-recon`)। `package.json#dependencies` चारों सदस्यों को सटीक संस्करणों पर पिन करता है, और `cordis.patch.yml` प्रोफ़ाइल में चार सदस्य पंक्तियाँ जोड़ता है। इंस्टॉल के बाद बंडल किया गया ऑफ़लाइन नमूना चलाएँ: टर्मिनल हर सदस्य, उसका पिन किया संस्करण और रिज़ॉल्व होने का स्रोत दिखाता है — 4/4 resolved का मतलब है कि सेट पूरा है। सूट एक **सिर्फ़-इंस्टॉल बंडल** है: कोई टूल सतह नहीं, कोई कॉन्फ़िगरेशन कुंजी नहीं, कोई दस्तावेज़ नहीं पढ़ा जाता, कोई मॉडल कॉल नहीं, कोई नेटवर्क नहीं और कोई फ़ाइल नहीं लिखी जाती। असली इनवॉइस, स्टेटमेंट, थ्री-वे पंक्तियाँ और यात्रा दावे चारों सदस्यों के अपने टूल संभालते हैं।
+`dsh-finops-suite` वित्त-संचालन के चारों पैकेज एक साथ इंस्टॉल करती है: ई-इनवॉइस (`dsh-einvoice`), बैंक रिकंसिलिएशन (`dsh-bankrec`), थ्री-वे मैच (`dsh-ap-three-way`) और ट्रैवल रिकंसिलिएशन (`dsh-travel-recon`)। `package.json#dependencies` चारों सदस्यों को सटीक संस्करणों पर पिन करता है, और `cordis.patch.yml` प्रोफ़ाइल में चार सदस्य पंक्तियाँ जोड़ता है। इंस्टॉल के बाद बंडल किया गया ऑफ़लाइन नमूना चलाएँ: टर्मिनल हर सदस्य, उसका पिन किया संस्करण और रिज़ॉल्व होने का स्रोत दिखाता है — 4/4 resolved का मतलब है कि सेट पूरा है। सूट एक **सिर्फ़-इंस्टॉल बंडल** है: कोई टूल सतह नहीं, कोई कॉन्फ़िगरेशन कुंजी नहीं, कोई दस्तावेज़ नहीं पढ़ा जाता, कोई मॉडल कॉल नहीं, कोई नेटवर्क नहीं और कोई फ़ाइल नहीं लिखी जाती। असली इनवॉइस, स्टेटमेंट, थ्री-वे पंक्तियाँ और यात्रा दावे चारों सदस्यों के अपने टूल संभालते हैं। वैकल्पिक fin-close पाँचवाँ सदस्य `dsh-fin-statement` (तीन-विवरण tie-out और वर्कपेपर) स्थिर GitHub commit से अलग से इंस्टॉल होता है, **npm निर्भरता नहीं**; नीचे fin-close अनुभाग देखें।
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-finops-suite/main/docs/assets/dsh-finops-suite-flow-v5-dark.svg">
@@ -108,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.1.9
+   suite:    dsh-finops-suite 0.2.0
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -142,7 +142,18 @@ dsh plugin --profile <profile> add dsh-finops-suite
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-सूट का वर्तमान संस्करण: `0.1.9` (`package.json` से मेल खाता है)।
+सूट का वर्तमान संस्करण: `0.2.0` (`package.json` से मेल खाता है)।
+
+## fin-close पाँचवाँ सदस्य (वैकल्पिक: 5 पीस = 4 npm + 1 GitHub)
+
+यह npm सूट अभी भी केवल ऊपर के चार सदस्य इंस्टॉल करती है। पाँचवाँ सदस्य `dsh-fin-statement` (तीन-विवरण tie-out और वर्कपेपर, `0.2.1` पर पिन) **न** `package.json#dependencies` में है और न ही सूट स्वयं उसे इंस्टॉल करती है। एक बंडल स्क्रिप्ट उसे उसी प्रोफ़ाइल में स्थिर GitHub commit से इंस्टॉल करती है:
+
+```sh
+./install-fin-close.sh --profile <profile>
+./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
+```
+
+स्क्रिप्ट पहले `dsh plugin --profile <profile> add dsh-finops-suite@0.2.0` चलाती है, फिर `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. पाँचवें सदस्य की एकमात्र pin तालिका `fin-close.json` है (संस्करण `0.2.1` और ऊपर दिया commit)। इसे `dependencies` में **न** जोड़ें: pnpm 12 का डिफ़ॉल्ट `blockExoticSubdeps` npm पैकेज की सबडिपेंडेंसी में git निर्भरता अस्वीकार करता है (`ERR_PNPM_EXOTIC_SUBDEP`), जिससे सूट इंस्टॉल नहीं हो पाएगी। इंस्टॉल से पहले सुनिश्चित करें कि commit GitHub पर दिखाई देता है। **यह 5-सदस्यीय npm सूट नहीं है।** विवरण: [FIN-CLOSE.md](FIN-CLOSE.md).
 
 ## उदाहरण
 
@@ -327,7 +338,7 @@ pnpm check             # node scripts/check.mjs (रजिस्ट्री ज
 
 पाँच भाषाओं के README: `README.md` चीनी स्रोत है; `README-en.md`, `README-es.md`, `README-pt.md` और `README-hi.md` उसका अनुसरण करते हैं।
 
-वर्तमान संस्करण: `0.1.9` (`package.json` से मेल खाता है)। ऐतिहासिक लोकल सत्यापन (2026-11-02): `node --test test/suite.test.mjs` में 8 टेस्ट पास हुए और `node samples/quickstart/run.mjs --check` उस समय के गोल्डन से मेल खाता था; 2026-12-13 को वर्तमान pins के साथ गोल्डन फिर बनाया गया और जाँच फिर पास होती है।
+वर्तमान संस्करण: `0.2.0` (`package.json` से मेल खाता है)। 2026-12-18 को लोकल सत्यापन: `node --test test/suite.test.mjs` में 14 टेस्ट पास हुए, `node scripts/gate.mjs` की 12 जाँचें पास हुईं, और `node samples/quickstart/run.mjs --check` वर्तमान गोल्डन से मेल खाता है; fin-close pin और स्क्रिप्ट [FIN-CLOSE.md](FIN-CLOSE.md) में हैं। ऐतिहासिक लोकल सत्यापन (2026-11-02): उस समय 8 टेस्ट पास हुए; 2026-12-13 को वर्तमान pins के साथ गोल्डन फिर बनाया गया और जाँच फिर पास होती है।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

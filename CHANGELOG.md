@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+### Added
+
+- Optional **fin-close fifth member** path for `dsh-fin-statement`: a fixed GitHub commit pin in `fin-close.json`, `install-fin-close.sh` / `install-fin-close.ps1`, and `FIN-CLOSE.md`. This is **5-piece = 4 npm + 1 GitHub**, not a 5-member npm suite. The npm suite's four exact member pins and patch are unchanged.
+- Suite tests and gate now assert exact npm pins, that the GitHub addon is not in `dependencies`, the fin-close pin shape, the shipped files, the documented composition, and both install scripts' dry-run output. `ACCEPTANCE.csv` gains a fin-close evidence row.
+
+### Notes
+
+- Why the addon is not a dependency: `dsh-fin-statement` is still 404 on npm, and a GitHub spec inside a subdependency fails on the default DSH profile with pnpm 12's `blockExoticSubdeps` (`ERR_PNPM_EXOTIC_SUBDEP`). The GitHub spec works when installed as a top-level profile dependency, which is what the fin-close scripts do. See `FIN-CLOSE.md` and `TROUBLESHOOTING.md`.
+- The fifth member's three-statement workpaper and deterministic SHA-256 evidence manifest live in `dsh-fin-statement` 0.2.1; this suite adds no checker, tool or accounting boundary.
+- Docs (five README languages, `SUITE.md`, locale metadata) now state the 4 npm + 1 GitHub composition; no npm member versions changed.
+
 ## [0.1.9] - 2026-12-15
 
 ### Fixed

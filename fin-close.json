@@ -1,0 +1,13 @@
+{
+  "schema": "dsh-finops-suite/fin-close/v1",
+  "composition": "5-piece = dsh-finops-suite (4 npm members) + dsh-fin-statement (GitHub-pinned, not npm)",
+  "addon": {
+    "id": "dsh-fin-statement",
+    "version": "0.2.1",
+    "source": "github",
+    "spec": "github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa",
+    "repository": "https://github.com/PerryLink/dsh-fin-statement",
+    "install": "top-level profile dependency, never a dependency of this npm package"
+  },
+  "not_a_dependency_reason": "pnpm 12 defaults to blockExoticSubdeps, which rejects a git dependency inside an npm package's subdependencies (ERR_PNPM_EXOTIC_SUBDEP); dsh-fin-statement is still 404 on npm."
+}

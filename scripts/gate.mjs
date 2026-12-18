@@ -51,9 +51,32 @@ check('manifest members match dependencies', () => {
 })
 
 check('package files ship samples and src', () => {
-  for (const entry of ['samples', 'src', 'TROUBLESHOOTING.md', 'screenshots.json']) {
+  for (const entry of ['samples', 'src', 'TROUBLESHOOTING.md', 'screenshots.json', 'FIN-CLOSE.md', 'fin-close.json', 'install-fin-close.sh', 'install-fin-close.ps1']) {
     if (!pkg.files?.includes(entry)) throw new Error(`files[] lacks ${entry}`)
   }
+})
+
+check('fin-close stays a separate GitHub-pinned fifth member', () => {
+  const pin = JSON.parse(read('fin-close.json'))
+  const addon = pin.addon || {}
+  if (pin.schema !== 'dsh-finops-suite/fin-close/v1') throw new Error('unexpected fin-close schema')
+  if (Object.keys(pkg.dependencies || {}).length !== 4) throw new Error('npm suite must keep four members')
+  for (const [id, version] of Object.entries(pkg.dependencies || {})) {
+    if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`${id} must stay an exact npm version`)
+  }
+  if ('dsh-fin-statement' in (pkg.dependencies || {})) throw new Error('fin-close must not be an npm dependency')
+  if (addon.id !== 'dsh-fin-statement') throw new Error('fin-close addon id must be dsh-fin-statement')
+  if (!/^\d+\.\d+\.\d+$/.test(String(addon.version))) throw new Error('fin-close addon version must be exact')
+  if (!/^github:PerryLink\/dsh-fin-statement#[0-9a-f]{40}$/.test(String(addon.spec))) throw new Error('fin-close spec must pin a 40-character GitHub commit')
+  for (const rel of ['FIN-CLOSE.md', 'fin-close.json', 'install-fin-close.sh', 'install-fin-close.ps1']) {
+    if (!pkg.files?.includes(rel)) throw new Error(`files[] lacks ${rel}`)
+    if (!existsSync(path.join(root, rel))) throw new Error(`missing ${rel}`)
+  }
+  const doc = read('FIN-CLOSE.md')
+  for (const needle of ['5 件套 = 4 npm + 1 GitHub', '不是 npm 5 成员套件', addon.spec, 'ERR_PNPM_EXOTIC_SUBDEP']) {
+    if (!doc.includes(needle)) throw new Error(`FIN-CLOSE.md lacks ${needle}`)
+  }
+  if (!/fin-close/i.test(readme) || !readme.includes('dsh-fin-statement')) throw new Error('README.md must describe the optional fin-close fifth member')
 })
 
 check('dsh.demo is complete and offline', () => {

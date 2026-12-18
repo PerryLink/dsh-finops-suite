@@ -18,6 +18,7 @@ const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex')
 const manifest = readManifest(root)
 const expectedRef = 'samples/quickstart/expected/result.json'
 const evidence = sha256(readFileSync(path.join(root, expectedRef)))
+const finCloseEvidence = sha256(readFileSync(path.join(root, 'fin-close.json')))
 
 execFileSync(node, ['samples/quickstart/run.mjs', '--check'], { cwd: root, stdio: 'pipe' })
 
@@ -36,6 +37,7 @@ const rows = [
   ['SUITE-02', 'quickstart 样例与金标一致', '1/1', '1', 'node samples/quickstart/run.mjs --check', evidence, 'true', 'synthetic/quickstart', 'true'],
   ['SUITE-03', '离线运行网络调用数', '0', '0', 'scripts/gate.mjs', evidence, 'true', 'public/synthetic', 'false'],
   ['SUITE-04', 'node --test 通过数', `${pass}/${pass}`, String(pass), 'node --test test/suite.test.mjs', evidence, 'true', 'public/synthetic', 'false'],
+  ['SUITE-05', 'fin-close 第五件独立钉住（4 npm + 1 GitHub）', '1/1', '1', 'scripts/gate.mjs', finCloseEvidence, 'true', 'public/synthetic', 'false'],
 ]
 const header = 'req_id,metric,threshold,actual,script,evidence_sha256,pass,source,counted'
 writeFileSync(path.join(root, 'ACCEPTANCE.csv'), [header, ...rows.map((row) => row.join(','))].join('\n') + '\n')
