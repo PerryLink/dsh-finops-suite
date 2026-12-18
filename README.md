@@ -108,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.2.0
+   suite:    dsh-finops-suite 0.2.1
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -142,7 +142,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-套件当前版本：`0.2.0`（与 `package.json` 一致）。
+套件当前版本：`0.2.1`（与 `package.json` 一致）。
 
 ## fin-close 第五件（可选：5 件套 = 4 npm + 1 GitHub）
 
@@ -153,7 +153,11 @@ dsh plugin --profile <profile> add dsh-finops-suite
 ./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
 ```
 
-脚本先执行 `dsh plugin --profile <profile> add dsh-finops-suite@0.2.0`，再执行 `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`。第五件的 pin 只记录在 `fin-close.json`（版本 `0.2.1` + 上述 commit）。**不要**把它加进 `dependencies`：pnpm 12 默认的 `blockExoticSubdeps` 会拒绝 npm 包子依赖中的 git 依赖（`ERR_PNPM_EXOTIC_SUBDEP`），那样会做出一个装不上的套件。安装前请确认该 commit 已在 GitHub 可见。**这不是 npm 5 成员套件。** 详见 [FIN-CLOSE.md](FIN-CLOSE.md)。
+脚本先执行 `dsh plugin --profile <profile> add dsh-finops-suite@0.2.1`，再执行 `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`。第五件的 pin 只记录在 `fin-close.json`（版本 `0.2.1` + 上述 commit）。**不要**把它加进 `dependencies`：pnpm 12 默认的 `blockExoticSubdeps` 会拒绝 npm 包子依赖中的 git 依赖（`ERR_PNPM_EXOTIC_SUBDEP`），那样会做出一个装不上的套件。安装前请确认该 commit 已在 GitHub 可见。**这不是 npm 5 成员套件。** 详见 [FIN-CLOSE.md](FIN-CLOSE.md)。
+
+## 财务月结/审计底稿付费诊断（模板）
+
+本仓库附带 [`DIAGNOSTIC.md`](DIAGNOSTIC.md)：面向 50–500 人制造/贸易财务共享、代账、内审的 90 天付费诊断试点模板（3 家访谈 → 2 家脱敏 XLSX 体检 → 1 家付费）。范围是三表勾稽工作底稿、可选 fin-statement 证据清单与银行/三单/发票对账摘要；**不做记账、申报、审计意见/鉴证或税务结论**。**当前只是模板：未获客户、未访谈、未付费、未收到客户数据。**
 
 ## 示例
 
@@ -338,7 +342,7 @@ pnpm check             # node scripts/check.mjs（查 registry，CI 用）
 
 五语 README：`README.md` 是中文源，`README-en.md` / `README-es.md` / `README-pt.md` / `README-hi.md` 同步。
 
-当前版本：`0.2.0`（与 `package.json` 一致）。2026-12-18 本地验证：`node --test test/suite.test.mjs` 14 项通过，`node scripts/gate.mjs` 12 项检查通过，quickstart 金标与当前版本一致；fin-close 第五件 pin/脚本见 [FIN-CLOSE.md](FIN-CLOSE.md)。历史本地验证（2026-11-02）：当时 8 项测试通过；2026-12-13 已按当前依赖重新生成金标，检查恢复通过。
+当前版本：`0.2.1`（与 `package.json` 一致）。2026-12-18 本地验证：`node --test test/suite.test.mjs` 14 项通过，`node scripts/gate.mjs` 12 项检查通过，quickstart 金标与当前版本一致；fin-close 第五件 pin/脚本见 [FIN-CLOSE.md](FIN-CLOSE.md)。历史本地验证（2026-11-02）：当时 8 项测试通过；2026-12-13 已按当前依赖重新生成金标，检查恢复通过。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

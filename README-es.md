@@ -108,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.2.0
+   suite:    dsh-finops-suite 0.2.1
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -142,7 +142,7 @@ La suite solo instala estos miembros y no tiene superficie de herramientas propi
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-Versión actual de la suite: `0.2.0` (coincide con `package.json`).
+Versión actual de la suite: `0.2.1` (coincide con `package.json`).
 
 ## Quinto miembro fin-close (opcional: 5 piezas = 4 npm + 1 GitHub)
 
@@ -153,7 +153,11 @@ Esta suite npm sigue instalando solo los cuatro miembros de arriba. El quinto, `
 ./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
 ```
 
-El script ejecuta primero `dsh plugin --profile <profile> add dsh-finops-suite@0.2.0` y luego `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. `fin-close.json` es la única tabla de pins del quinto miembro (versión `0.2.1` y el commit anterior). **No** lo añadas a `dependencies`: el valor por defecto `blockExoticSubdeps` de pnpm 12 rechaza una dependencia git en las subdependencias de un paquete npm (`ERR_PNPM_EXOTIC_SUBDEP`), lo que produciría una suite imposible de instalar. Confirma que el commit es visible en GitHub antes de instalar. **No es una suite npm de 5 miembros.** Detalles: [FIN-CLOSE.md](FIN-CLOSE.md).
+El script ejecuta primero `dsh plugin --profile <profile> add dsh-finops-suite@0.2.1` y luego `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. `fin-close.json` es la única tabla de pins del quinto miembro (versión `0.2.1` y el commit anterior). **No** lo añadas a `dependencies`: el valor por defecto `blockExoticSubdeps` de pnpm 12 rechaza una dependencia git en las subdependencias de un paquete npm (`ERR_PNPM_EXOTIC_SUBDEP`), lo que produciría una suite imposible de instalar. Confirma que el commit es visible en GitHub antes de instalar. **No es una suite npm de 5 miembros.** Detalles: [FIN-CLOSE.md](FIN-CLOSE.md).
+
+## Diagnóstico de pago para cierre mensual / papeles de trabajo de auditoría (plantilla)
+
+Este repositorio incluye [`DIAGNOSTIC.md`](DIAGNOSTIC.md): una plantilla de piloto de diagnóstico de pago de 90 días para equipos de servicios compartidos financieros de empresas de manufactura/comercio de 50–500 personas, agencias de contabilidad y auditoría interna (3 entrevistas → 2 revisiones XLSX desensibilizadas → 1 diagnóstico de pago). Alcance: papel de trabajo de conciliación de tres estados, manifiesto de evidencia opcional de fin-statement y resúmenes de conciliación bancaria/tres vías/facturas; **no contabilidad, declaraciones, opiniones de auditoría/aseguramiento ni conclusiones fiscales**. **Solo plantilla: sin clientes, sin entrevistas, sin pago y sin datos de clientes.**
 
 ## Ejemplo
 
@@ -338,7 +342,7 @@ Las figuras las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-asset
 
 README en cinco idiomas: `README.md` es la fuente en chino; `README-en.md`, `README-es.md`, `README-pt.md` y `README-hi.md` lo siguen.
 
-Versión actual: `0.2.0` (coincide con `package.json`). Verificación local del 2026-12-18: `node --test test/suite.test.mjs` pasó 14 tests, `node scripts/gate.mjs` pasó 12 comprobaciones y `node samples/quickstart/run.mjs --check` coincide con el dorado actual; el pin y los scripts de fin-close están en [FIN-CLOSE.md](FIN-CLOSE.md). Verificación local histórica (2026-11-02): entonces pasaron 8 tests; el dorado se regeneró con los pines actuales el 2026-12-13 y la comprobación vuelve a pasar.
+Versión actual: `0.2.1` (coincide con `package.json`). Verificación local del 2026-12-18: `node --test test/suite.test.mjs` pasó 14 tests, `node scripts/gate.mjs` pasó 12 comprobaciones y `node samples/quickstart/run.mjs --check` coincide con el dorado actual; el pin y los scripts de fin-close están en [FIN-CLOSE.md](FIN-CLOSE.md). Verificación local histórica (2026-11-02): entonces pasaron 8 tests; el dorado se regeneró con los pines actuales el 2026-12-13 y la comprobación vuelve a pasar.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

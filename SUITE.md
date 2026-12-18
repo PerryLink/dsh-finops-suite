@@ -40,10 +40,10 @@ The suite pins exact member versions. A member bump requires a new suite release
 ./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
 ```
 
-The scripts install `dsh-finops-suite@0.2.0` first, then `github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. Manual equivalent:
+The scripts install `dsh-finops-suite@0.2.1` first, then `github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. Manual equivalent:
 
 ```sh
-dsh plugin --profile <profile> add dsh-finops-suite@0.2.0
+dsh plugin --profile <profile> add dsh-finops-suite@0.2.1
 dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa
 ```
 
@@ -60,3 +60,7 @@ No shared service, port or storage domain. Members are separate Cordis rows and 
 The install smoke workflow installs the suite, asserts every member row is present, and removes the suite again. Member acceptance rows stay with the member repositories.
 
 The offline gate additionally asserts that the four npm pins stay exact, that `dsh-fin-statement` is not in `dependencies`, that `fin-close.json` pins a 40-character GitHub commit, that the fin-close files ship in the package, and that both install scripts produce the expected commands in dry-run mode.
+
+## Diagnostic pilot (template)
+
+[`DIAGNOSTIC.md`](DIAGNOSTIC.md) is a 90-day paid-diagnostic pilot template for month-end close / audit workpapers (3 interviews → 2 desensitized XLSX check-ups → 1 paid diagnostic). It is a **template only**: no clients, no interviews, no payment and no client data. It does not change this install-only suite. The three-statement workpaper part uses the optional `dsh-fin-statement` fifth member; the diagnostic does not provide bookkeeping, filing, audit opinions/assurance or tax conclusions.

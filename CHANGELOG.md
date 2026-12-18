@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-18
+
+### Added
+
+- **Paid diagnostic pilot template** ([`DIAGNOSTIC.md`](DIAGNOSTIC.md)) for month-end close / audit workpapers: target customers (50–500-person manufacturing/trading finance shared-service teams, bookkeeping agencies, internal audit), scope (three-statement tie-out workpaper, optional `dsh-fin-statement` evidence manifest, and bank/three-way/invoice reconciliation summaries), the 90-day path (3 interviews → 2 desensitized XLSX check-ups → 1 paid diagnostic), data redaction/local processing/NDA points, deliverables, acceptance and stop-loss rules. It explicitly does **not** provide bookkeeping, filing, audit opinions/assurance or tax conclusions. The document is a **template only**: no clients, no interviews, no payment and no client data.
+- Links to the diagnostic template from the five READMEs, `SUITE.md` and `CHANGELOG.md`; `DIAGNOSTIC.md` is included in `package.json#files`.
+
+### Changed
+
+- Package version `0.2.0` → `0.2.1`; the quickstart golden, README version references, install-command examples and the generated README hero/flow assets were synchronized. The four npm member pins, the fin-close GitHub pin and the install scripts are unchanged; the suite remains install-only with no new tools/checkers.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added

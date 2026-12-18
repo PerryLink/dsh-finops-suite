@@ -8,7 +8,7 @@
 
 # dsh-finops-suite
 
-Current version `0.2.0`.
+Current version `0.2.1`.
 
 **Install the four finance-ops packages in one command — then verify every member version resolves.**
 
@@ -110,7 +110,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.2.0
+   suite:    dsh-finops-suite 0.2.1
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -144,7 +144,7 @@ The suite only installs these members; it has no tool surface of its own. Versio
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-Current suite version: `0.2.0` (matches `package.json`).
+Current suite version: `0.2.1` (matches `package.json`).
 
 ## fin-close fifth member (optional: 5-piece set = 4 npm + 1 GitHub)
 
@@ -155,7 +155,11 @@ This npm suite still ships only the four members above. The fifth member, `dsh-f
 ./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
 ```
 
-The script runs `dsh plugin --profile <profile> add dsh-finops-suite@0.2.0` first, then `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. `fin-close.json` is the only pin table for the fifth member (version `0.2.1` and the commit above). Do **not** add it to `dependencies`: pnpm 12's default `blockExoticSubdeps` rejects a git dependency in an npm package's subdependencies (`ERR_PNPM_EXOTIC_SUBDEP`), which would make an uninstallable suite. Make sure the commit is visible on GitHub before installing. **This is not a 5-member npm suite.** Details: [FIN-CLOSE.md](FIN-CLOSE.md).
+The script runs `dsh plugin --profile <profile> add dsh-finops-suite@0.2.1` first, then `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. `fin-close.json` is the only pin table for the fifth member (version `0.2.1` and the commit above). Do **not** add it to `dependencies`: pnpm 12's default `blockExoticSubdeps` rejects a git dependency in an npm package's subdependencies (`ERR_PNPM_EXOTIC_SUBDEP`), which would make an uninstallable suite. Make sure the commit is visible on GitHub before installing. **This is not a 5-member npm suite.** Details: [FIN-CLOSE.md](FIN-CLOSE.md).
+
+## Paid diagnostic for month-end close / audit workpapers (template)
+
+This repository includes [`DIAGNOSTIC.md`](DIAGNOSTIC.md): a 90-day paid-diagnostic pilot template for 50–500-person manufacturing/trading finance shared-service teams, bookkeeping agencies and internal audit (3 interviews → 2 desensitized XLSX check-ups → 1 paid diagnostic). Scope: three-statement tie-out workpaper, optional fin-statement evidence manifest, and bank/three-way/invoice reconciliation summaries; **not bookkeeping, filing, audit opinions/assurance or tax conclusions**. **Template only: no clients, no interviews, no payment and no client data.**
 
 ## Example
 
@@ -340,7 +344,7 @@ The figures come in two kinds. The **five-language README hero is now a REAL too
 
 Five-language READMEs: `README.md` is the Chinese source; `README-en.md`, `README-es.md`, `README-pt.md` and `README-hi.md` follow it.
 
-Current version: `0.2.0` (matches `package.json`). Local verification on 2026-12-18: `node --test test/suite.test.mjs` passed 14 tests, `node scripts/gate.mjs` passed 12 checks, and `samples/quickstart/run.mjs --check` matches the current golden file; the fin-close pin and scripts are documented in [FIN-CLOSE.md](FIN-CLOSE.md). Historical local verification (2026-11-02): 8 tests passed at that time; the golden file was regenerated against the current pins on 2026-12-13 and the check passes again.
+Current version: `0.2.1` (matches `package.json`). Local verification on 2026-12-18: `node --test test/suite.test.mjs` passed 14 tests, `node scripts/gate.mjs` passed 12 checks, and `samples/quickstart/run.mjs --check` matches the current golden file; the fin-close pin and scripts are documented in [FIN-CLOSE.md](FIN-CLOSE.md). Historical local verification (2026-11-02): 8 tests passed at that time; the golden file was regenerated against the current pins on 2026-12-13 and the check passes again.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

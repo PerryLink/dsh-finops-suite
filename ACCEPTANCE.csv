@@ -1,6 +1,6 @@
 req_id,metric,threshold,actual,script,evidence_sha256,pass,source,counted
-SUITE-01,成员清单与 dependencies 一致,members=4,4,scripts/gate.mjs,32cc0f5947cbd26bd648323e4a20ee4ed0097295f27ec1a9e2bdd604114a8cce,true,public/synthetic,false
-SUITE-02,quickstart 样例与金标一致,1/1,1,node samples/quickstart/run.mjs --check,32cc0f5947cbd26bd648323e4a20ee4ed0097295f27ec1a9e2bdd604114a8cce,true,synthetic/quickstart,true
-SUITE-03,离线运行网络调用数,0,0,scripts/gate.mjs,32cc0f5947cbd26bd648323e4a20ee4ed0097295f27ec1a9e2bdd604114a8cce,true,public/synthetic,false
-SUITE-04,node --test 通过数,14/14,14,node --test test/suite.test.mjs,32cc0f5947cbd26bd648323e4a20ee4ed0097295f27ec1a9e2bdd604114a8cce,true,public/synthetic,false
+SUITE-01,成员清单与 dependencies 一致,members=4,4,scripts/gate.mjs,ccc5d4331f6d351a8ab59c0743cdc7851fbf7034a83187be78fae2aeb4152396,true,public/synthetic,false
+SUITE-02,quickstart 样例与金标一致,1/1,1,node samples/quickstart/run.mjs --check,ccc5d4331f6d351a8ab59c0743cdc7851fbf7034a83187be78fae2aeb4152396,true,synthetic/quickstart,true
+SUITE-03,离线运行网络调用数,0,0,scripts/gate.mjs,ccc5d4331f6d351a8ab59c0743cdc7851fbf7034a83187be78fae2aeb4152396,true,public/synthetic,false
+SUITE-04,node --test 通过数,14/14,14,node --test test/suite.test.mjs,ccc5d4331f6d351a8ab59c0743cdc7851fbf7034a83187be78fae2aeb4152396,true,public/synthetic,false
 SUITE-05,fin-close 第五件独立钉住（4 npm + 1 GitHub）,1/1,1,scripts/gate.mjs,ff03cd0918d7d4e4513387b3539ad59bf0a7485e3308ff7666ad27201c67b181,true,public/synthetic,false

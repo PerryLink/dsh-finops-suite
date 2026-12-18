@@ -108,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.2.0
+   suite:    dsh-finops-suite 0.2.1
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -142,7 +142,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-सूट का वर्तमान संस्करण: `0.2.0` (`package.json` से मेल खाता है)।
+सूट का वर्तमान संस्करण: `0.2.1` (`package.json` से मेल खाता है)।
 
 ## fin-close पाँचवाँ सदस्य (वैकल्पिक: 5 पीस = 4 npm + 1 GitHub)
 
@@ -153,7 +153,11 @@ dsh plugin --profile <profile> add dsh-finops-suite
 ./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
 ```
 
-स्क्रिप्ट पहले `dsh plugin --profile <profile> add dsh-finops-suite@0.2.0` चलाती है, फिर `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. पाँचवें सदस्य की एकमात्र pin तालिका `fin-close.json` है (संस्करण `0.2.1` और ऊपर दिया commit)। इसे `dependencies` में **न** जोड़ें: pnpm 12 का डिफ़ॉल्ट `blockExoticSubdeps` npm पैकेज की सबडिपेंडेंसी में git निर्भरता अस्वीकार करता है (`ERR_PNPM_EXOTIC_SUBDEP`), जिससे सूट इंस्टॉल नहीं हो पाएगी। इंस्टॉल से पहले सुनिश्चित करें कि commit GitHub पर दिखाई देता है। **यह 5-सदस्यीय npm सूट नहीं है।** विवरण: [FIN-CLOSE.md](FIN-CLOSE.md).
+स्क्रिप्ट पहले `dsh plugin --profile <profile> add dsh-finops-suite@0.2.1` चलाती है, फिर `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. पाँचवें सदस्य की एकमात्र pin तालिका `fin-close.json` है (संस्करण `0.2.1` और ऊपर दिया commit)। इसे `dependencies` में **न** जोड़ें: pnpm 12 का डिफ़ॉल्ट `blockExoticSubdeps` npm पैकेज की सबडिपेंडेंसी में git निर्भरता अस्वीकार करता है (`ERR_PNPM_EXOTIC_SUBDEP`), जिससे सूट इंस्टॉल नहीं हो पाएगी। इंस्टॉल से पहले सुनिश्चित करें कि commit GitHub पर दिखाई देता है। **यह 5-सदस्यीय npm सूट नहीं है।** विवरण: [FIN-CLOSE.md](FIN-CLOSE.md).
+
+## मासिक क्लोज़ / ऑडिट वर्कपेपर के लिए सशुल्क डायग्नोस्टिक (टेम्पलेट)
+
+यह रिपॉज़िटरी [`DIAGNOSTIC.md`](DIAGNOSTIC.md) शामिल करती है: 50–500 कर्मचारियों वाली विनिर्माण/व्यापार वित्तीय शेयर्ड-सर्विस टीमों, अकाउंटिंग एजेंसियों और आंतरिक ऑडिट के लिए 90-दिन का सशुल्क डायग्नोस्टिक पायलट टेम्पलेट (3 साक्षात्कार → 2 अनामीकृत XLSX जाँच → 1 सशुल्क डायग्नोस्टिक)। दायरा: तीन-विवरण tie-out वर्कपेपर, वैकल्पिक fin-statement साक्ष्य मैनिफ़ेस्ट, और बैंक/तीन-तरफ़ा/इनवॉइस मिलान सारांश; **बहीखाता, फ़ाइलिंग, ऑडिट राय/आश्वासन या कर निष्कर्ष नहीं**। **केवल टेम्पलेट: कोई ग्राहक, कोई साक्षात्कार, कोई भुगतान और कोई ग्राहक डेटा नहीं।**
 
 ## उदाहरण
 
@@ -338,7 +342,7 @@ pnpm check             # node scripts/check.mjs (रजिस्ट्री ज
 
 पाँच भाषाओं के README: `README.md` चीनी स्रोत है; `README-en.md`, `README-es.md`, `README-pt.md` और `README-hi.md` उसका अनुसरण करते हैं।
 
-वर्तमान संस्करण: `0.2.0` (`package.json` से मेल खाता है)। 2026-12-18 को लोकल सत्यापन: `node --test test/suite.test.mjs` में 14 टेस्ट पास हुए, `node scripts/gate.mjs` की 12 जाँचें पास हुईं, और `node samples/quickstart/run.mjs --check` वर्तमान गोल्डन से मेल खाता है; fin-close pin और स्क्रिप्ट [FIN-CLOSE.md](FIN-CLOSE.md) में हैं। ऐतिहासिक लोकल सत्यापन (2026-11-02): उस समय 8 टेस्ट पास हुए; 2026-12-13 को वर्तमान pins के साथ गोल्डन फिर बनाया गया और जाँच फिर पास होती है।
+वर्तमान संस्करण: `0.2.1` (`package.json` से मेल खाता है)। 2026-12-18 को लोकल सत्यापन: `node --test test/suite.test.mjs` में 14 टेस्ट पास हुए, `node scripts/gate.mjs` की 12 जाँचें पास हुईं, और `node samples/quickstart/run.mjs --check` वर्तमान गोल्डन से मेल खाता है; fin-close pin और स्क्रिप्ट [FIN-CLOSE.md](FIN-CLOSE.md) में हैं। ऐतिहासिक लोकल सत्यापन (2026-11-02): उस समय 8 टेस्ट पास हुए; 2026-12-13 को वर्तमान pins के साथ गोल्डन फिर बनाया गया और जाँच फिर पास होती है।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

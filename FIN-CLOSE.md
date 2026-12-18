@@ -45,7 +45,7 @@ Windows PowerShell 5.1+ / PowerShell 7：
 脚本会严格按顺序执行两条命令：
 
 ```sh
-dsh plugin --profile <profile> add dsh-finops-suite@0.2.0
+dsh plugin --profile <profile> add dsh-finops-suite@0.2.1
 dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa
 ```
 
@@ -61,7 +61,7 @@ dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312bee
 ## 手动安装
 
 ```sh
-dsh plugin --profile <profile> add dsh-finops-suite@0.2.0
+dsh plugin --profile <profile> add dsh-finops-suite@0.2.1
 dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa
 ```
 
