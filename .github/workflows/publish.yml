@@ -2,6 +2,7 @@ name: publish
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 permissions:
   contents: write
   id-token: write
@@ -17,8 +18,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          registry-url: 'https://registry.npmjs.org'
+          # No registry-url / NODE_AUTH_TOKEN: the retired NPM_TOKEN secret
+          # produced E404 on PUT. Use OIDC trusted publishing instead.
+      - name: Upgrade npm for trusted publishing
+        shell: bash
+        run: npm install -g npm@^11.5.1
       - name: Verify tag and ancestry
+        if: startsWith(github.ref, 'refs/tags/')
         shell: bash
         run: |
           v="$(node -p "require('./package.json').version")"
@@ -28,18 +34,28 @@ jobs:
       - name: Publish to npm
         shell: bash
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_LOGLEVEL: verbose
         run: |
           pkg="$(node -p "require('./package.json').name")"
           ver="$(node -p "require('./package.json').version")"
           if npm view "$pkg@$ver" version >/dev/null 2>&1; then
             echo "$pkg@$ver is already public; skipping publish"
           else
-            npm publish --provenance --access public --tag next
+            set +e
+            out="$(npm publish --provenance --access public --tag latest 2>&1)"
+            status=$?
+            set -e
+            printf '%s\n' "$out"
+            if [ "$status" -ne 0 ]; then
+              if printf '%s' "$out" | grep -q 'E409'; then
+                echo "already on the registry (E409); treating publish as done"
+              else
+                exit "$status"
+              fi
+            fi
           fi
-          npm dist-tag add "$pkg@$ver" alpha
-          npm dist-tag add "$pkg@$ver" latest
       - name: Prepare release assets
+        if: startsWith(github.ref, 'refs/tags/')
         shell: bash
         run: |
           mkdir -p dist
@@ -47,6 +63,7 @@ jobs:
           cp cordis.patch.yml README.md dist/
           (cd dist && sha256sum * > SHA256SUMS)
       - uses: softprops/action-gh-release@v3
+        if: startsWith(github.ref, 'refs/tags/')
         with:
           generate_release_notes: true
           prerelease: true
