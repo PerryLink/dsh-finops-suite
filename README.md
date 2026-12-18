@@ -12,12 +12,12 @@
 
 面向 DeepSeek Harness 的纯安装型套件：把电子发票（`dsh-einvoice`）、银行对账（`dsh-bankrec`）、三单匹配（`dsh-ap-three-way`）与差旅对账（`dsh-travel-recon`）钉在同一组精确版本上一起装。套件本身没有工具面——不读单据、不联网、不调用模型，输入输出都留在本地。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.3%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-finops-suite?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-finops-suite)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-finops-suite/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-finops-suite/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -108,7 +108,7 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.2.1
+   suite:    dsh-finops-suite 0.2.2
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
@@ -142,18 +142,18 @@ dsh plugin --profile <profile> add dsh-finops-suite
 | `dsh-ap-three-way` | `0.2.3` |
 | `dsh-travel-recon` | `0.2.2` |
 
-套件当前版本：`0.2.1`（与 `package.json` 一致）。
+套件当前版本：`0.2.2`（与 `package.json` 一致）。
 
 ## fin-close 第五件（可选：5 件套 = 4 npm + 1 GitHub）
 
-本 npm 套件仍只包含上表 4 个成员。第五件 `dsh-fin-statement`（三表勾稽与工作底稿，固定版本 `0.2.1`）**不在** `package.json#dependencies` 里，也不会被套件自动安装；它由随包脚本安装到同一个 profile，来源是固定的 GitHub commit：
+本 npm 套件仍只包含上表 4 个成员。第五件 `dsh-fin-statement`（三表勾稽与工作底稿，固定版本 `0.2.2`）**不在** `package.json#dependencies` 里，也不会被套件自动安装；它由随包脚本安装到同一个 profile，来源是固定的 GitHub commit：
 
 ```sh
 ./install-fin-close.sh --profile <profile>
 ./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
 ```
 
-脚本先执行 `dsh plugin --profile <profile> add dsh-finops-suite@0.2.1`，再执行 `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`。第五件的 pin 只记录在 `fin-close.json`（版本 `0.2.1` + 上述 commit）。**不要**把它加进 `dependencies`：pnpm 12 默认的 `blockExoticSubdeps` 会拒绝 npm 包子依赖中的 git 依赖（`ERR_PNPM_EXOTIC_SUBDEP`），那样会做出一个装不上的套件。安装前请确认该 commit 已在 GitHub 可见。**这不是 npm 5 成员套件。** 详见 [FIN-CLOSE.md](FIN-CLOSE.md)。
+脚本先执行 `dsh plugin --profile <profile> add dsh-finops-suite@0.2.2`，再执行 `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`。第五件的 pin 只记录在 `fin-close.json`（版本 `0.2.2` + 上述 commit）。**不要**把它加进 `dependencies`：pnpm 12 默认的 `blockExoticSubdeps` 会拒绝 npm 包子依赖中的 git 依赖（`ERR_PNPM_EXOTIC_SUBDEP`），那样会做出一个装不上的套件。安装前请确认该 commit 已在 GitHub 可见。**这不是 npm 5 成员套件。** 详见 [FIN-CLOSE.md](FIN-CLOSE.md)。
 
 ## 财务月结/审计底稿付费诊断（模板）
 
@@ -298,7 +298,7 @@ node samples/quickstart/run.mjs
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
+| Harness | `dsh >=0.2.2-rc.3 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
 | Node | `>=24.9.0 <25` |
 | 平台 | 所有 DSH 可运行平台；只读本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
@@ -342,7 +342,7 @@ pnpm check             # node scripts/check.mjs（查 registry，CI 用）
 
 五语 README：`README.md` 是中文源，`README-en.md` / `README-es.md` / `README-pt.md` / `README-hi.md` 同步。
 
-当前版本：`0.2.1`（与 `package.json` 一致）。2026-12-18 本地验证：`node --test test/suite.test.mjs` 14 项通过，`node scripts/gate.mjs` 12 项检查通过，quickstart 金标与当前版本一致；fin-close 第五件 pin/脚本见 [FIN-CLOSE.md](FIN-CLOSE.md)。历史本地验证（2026-11-02）：当时 8 项测试通过；2026-12-13 已按当前依赖重新生成金标，检查恢复通过。
+当前版本：`0.2.2`（与 `package.json` 一致）。2026-12-18 本地验证：`node --test test/suite.test.mjs` 14 项通过，`node scripts/gate.mjs` 12 项检查通过，quickstart 金标与当前版本一致；fin-close 第五件 pin/脚本见 [FIN-CLOSE.md](FIN-CLOSE.md)。历史本地验证（2026-11-02）：当时 8 项测试通过；2026-12-13 已按当前依赖重新生成金标，检查恢复通过。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 
