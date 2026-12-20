@@ -17,7 +17,7 @@ Suite solo de instalación para DeepSeek Harness: factura electrónica (`dsh-ein
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.5--rc.3%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.5--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.6--rc.3%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.6--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-finops-suite?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-finops-suite)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-finops-suite/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-finops-suite/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -108,13 +108,13 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
    ```text
    dsh-finops-suite quickstart (offline)
-   suite:    dsh-finops-suite 0.2.5
+   suite:    dsh-finops-suite 0.2.6
    profile:  finops-demo (synthetic, 4/4 rows enabled)
    members:  4/4 resolved
      dsh-einvoice         0.3.2   [manifest pin]    profile=enabled
-     dsh-bankrec          0.2.5   [manifest pin]    profile=enabled
-     dsh-ap-three-way     0.2.5   [manifest pin]    profile=enabled
-     dsh-travel-recon     0.2.5   [manifest pin]    profile=enabled
+     dsh-bankrec          0.2.6   [manifest pin]    profile=enabled
+     dsh-ap-three-way     0.2.6   [manifest pin]    profile=enabled
+     dsh-travel-recon     0.2.6   [manifest pin]    profile=enabled
    network:  false (no fetch, no registry call)
    ```
 
@@ -138,22 +138,22 @@ La suite solo instala estos miembros y no tiene superficie de herramientas propi
 | Miembro | Versión fijada |
 |---|---:|
 | `dsh-einvoice` | `0.3.2` |
-| `dsh-bankrec` | `0.2.5` |
-| `dsh-ap-three-way` | `0.2.5` |
-| `dsh-travel-recon` | `0.2.5` |
+| `dsh-bankrec` | `0.2.6` |
+| `dsh-ap-three-way` | `0.2.6` |
+| `dsh-travel-recon` | `0.2.6` |
 
-Versión actual de la suite: `0.2.5` (coincide con `package.json`).
+Versión actual de la suite: `0.2.6` (coincide con `package.json`).
 
 ## Quinto miembro fin-close (opcional: 5 piezas = 4 npm + 1 GitHub)
 
-Esta suite npm sigue instalando solo los cuatro miembros de arriba. El quinto, `dsh-fin-statement` (conciliación de tres estados y papel de trabajo, fijado en `0.2.5`), **no** está en `package.json#dependencies` ni lo instala la suite por sí sola. Un script incluido lo instala en el mismo perfil desde un commit fijo de GitHub:
+Esta suite npm sigue instalando solo los cuatro miembros de arriba. El quinto, `dsh-fin-statement` (conciliación de tres estados y papel de trabajo, fijado en `0.2.6`), **no** está en `package.json#dependencies` ni lo instala la suite por sí sola. Un script incluido lo instala en el mismo perfil desde un commit fijo de GitHub:
 
 ```sh
 ./install-fin-close.sh --profile <profile>
 ./install-fin-close.ps1 -Profile <profile>   # Windows PowerShell
 ```
 
-El script ejecuta primero `dsh plugin --profile <profile> add dsh-finops-suite@0.2.5` y luego `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. `fin-close.json` es la única tabla de pins del quinto miembro (versión `0.2.5` y el commit anterior). **No** lo añadas a `dependencies`: el valor por defecto `blockExoticSubdeps` de pnpm 12 rechaza una dependencia git en las subdependencias de un paquete npm (`ERR_PNPM_EXOTIC_SUBDEP`), lo que produciría una suite imposible de instalar. Confirma que el commit es visible en GitHub antes de instalar. **No es una suite npm de 5 miembros.** Detalles: [FIN-CLOSE.md](FIN-CLOSE.md).
+El script ejecuta primero `dsh plugin --profile <profile> add dsh-finops-suite@0.2.6` y luego `dsh plugin --profile <profile> add github:PerryLink/dsh-fin-statement#5c66312beef9dedf93814a0402f6e2c1a450effa`. `fin-close.json` es la única tabla de pins del quinto miembro (versión `0.2.6` y el commit anterior). **No** lo añadas a `dependencies`: el valor por defecto `blockExoticSubdeps` de pnpm 12 rechaza una dependencia git en las subdependencias de un paquete npm (`ERR_PNPM_EXOTIC_SUBDEP`), lo que produciría una suite imposible de instalar. Confirma que el commit es visible en GitHub antes de instalar. **No es una suite npm de 5 miembros.** Detalles: [FIN-CLOSE.md](FIN-CLOSE.md).
 
 ## Diagnóstico de pago para cierre mensual / papeles de trabajo de auditoría (plantilla)
 
@@ -188,7 +188,7 @@ La suite es un bundle solo de instalación: **sin esquema Config y sin claves en
 | Ajustable | Dónde | Valor actual | Notas |
 |---|---|---|---|
 | Conjunto de miembros | `cordis.patch.yml` | `dsh-einvoice`, `dsh-bankrec`, `dsh-ap-three-way`, `dsh-travel-recon` | Una fila `id` + `name` por miembro; debe coincidir exactamente con `dependencies` |
-| Versiones de miembros | `package.json#dependencies` | `0.3.2`, `0.2.5`, `0.2.5`, `0.2.5` | Versiones exactas; actualizar un miembro provoca `E_SUITE_VERSION_MISMATCH` |
+| Versiones de miembros | `package.json#dependencies` | `0.3.2`, `0.2.6`, `0.2.6`, `0.2.6` | Versiones exactas; actualizar un miembro provoca `E_SUITE_VERSION_MISMATCH` |
 | Destino de instalación | `dsh plugin --profile <profile>` | a tu elección | La suite solo se instala en el perfil indicado |
 | Metadatos de demo | `package.json#dsh.demo` | `sample` / `prompt` / `expect` / `screenshot` | Declara el ejemplo offline, el prompt y las rutas de evidencia |
 
@@ -298,7 +298,7 @@ La instalación no lee documentos de negocio; el ejemplo incluido solo lee tres 
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh >=0.2.5-rc.3 <0.4.0-0 \|\| >=0.2.5-0 <0.4.0-0` |
+| Harness | `dsh >=0.2.6-rc.3 <0.4.0-0 \|\| >=0.2.6-0 <0.4.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Todas las compatibles con DSH; solo archivos locales |
 | Datos | Sin red, sin llamadas a modelos, sin subida |
@@ -342,7 +342,7 @@ Las figuras las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-asset
 
 README en cinco idiomas: `README.md` es la fuente en chino; `README-en.md`, `README-es.md`, `README-pt.md` y `README-hi.md` lo siguen.
 
-Versión actual: `0.2.5` (coincide con `package.json`). Verificación local del 2026-12-18: `node --test test/suite.test.mjs` pasó 14 tests, `node scripts/gate.mjs` pasó 12 comprobaciones y `node samples/quickstart/run.mjs --check` coincide con el dorado actual; el pin y los scripts de fin-close están en [FIN-CLOSE.md](FIN-CLOSE.md). Verificación local histórica (2026-11-02): entonces pasaron 8 tests; el dorado se regeneró con los pines actuales el 2026-12-13 y la comprobación vuelve a pasar.
+Versión actual: `0.2.6` (coincide con `package.json`). Verificación local del 2026-12-18: `node --test test/suite.test.mjs` pasó 14 tests, `node scripts/gate.mjs` pasó 12 comprobaciones y `node samples/quickstart/run.mjs --check` coincide con el dorado actual; el pin y los scripts de fin-close están en [FIN-CLOSE.md](FIN-CLOSE.md). Verificación local histórica (2026-11-02): entonces pasaron 8 tests; el dorado se regeneró con los pines actuales el 2026-12-13 y la comprobación vuelve a pasar.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `dsh-bundle`, `perrylink`, `suite`, `finance`
 

@@ -56,7 +56,7 @@ jobs:
             fi
           fi
       - name: Publish fallback with NPM_TOKEN
-        if: steps.publish-oidc.outcome == 'failure'
+        if: failure() && steps.publish-oidc.outcome == 'failure'
         shell: bash
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
