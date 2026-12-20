@@ -33,7 +33,6 @@ jobs:
           git merge-base --is-ancestor HEAD origin/main
       - name: Publish to npm (OIDC trusted publishing)
         id: publish-oidc
-        continue-on-error: true
         shell: bash
         env:
           NPM_CONFIG_LOGLEVEL: verbose
@@ -56,22 +55,6 @@ jobs:
               fi
             fi
           fi
-      - name: Publish fallback with NPM_TOKEN
-        if: steps.publish-oidc.outcome == 'failure'
-        shell: bash
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
-          NPM_CONFIG_LOGLEVEL: verbose
-        run: |
-          pkg="$(node -p "require('./package.json').name")"
-          ver="$(node -p "require('./package.json').version")"
-          if npm view "$pkg@$ver" version >/dev/null 2>&1; then
-            echo "$pkg@$ver is already public; skipping publish"
-            exit 0
-          fi
-          printf '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n' > "$RUNNER_TEMP/npmrc"
-          NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc" npm publish --provenance --access public --tag latest
       - name: Prepare release assets
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
