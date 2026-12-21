@@ -44,8 +44,8 @@ function readJson(filePath, label) {
 
 /**
  * Parse the small `- insert:` shape used by cordis.patch.yml. Every member must
- * carry both `id:` and `name:` and the two must match; anything else means the
- * patch no longer describes the dependency set.
+ * carry both `id:` (Cordis row id) and `name:` (npm package name); ids must be
+ * unique and names must match the suite dependencies.
  */
 function parsePatch(text) {
   const members = []
@@ -99,6 +99,13 @@ export function readManifest(rootDir) {
   }
   const seen = new Set()
   for (const member of members) {
+    if (!member.name) {
+      throw new SuiteError(
+        'E_SUITE_PATCH_MISMATCH',
+        `cordis.patch.yml 的成员 ${member.id} 缺少 name 行`,
+        '为每个成员补上 name 行（npm 包名）后重新发布',
+      )
+    }
     if (seen.has(member.id)) {
       throw new SuiteError(
         'E_SUITE_PATCH_MISMATCH',
@@ -107,18 +114,12 @@ export function readManifest(rootDir) {
       )
     }
     seen.add(member.id)
-    if (member.name !== member.id) {
-      throw new SuiteError(
-        'E_SUITE_PATCH_MISMATCH',
-        `cordis.patch.yml 的 ${member.id} 缺少匹配的 name 行`,
-        '让 id 与 name 两行保持同名后重新发布',
-      )
-    }
   }
   const deps = pkg.dependencies && typeof pkg.dependencies === 'object' ? pkg.dependencies : {}
   const depIds = Object.keys(deps)
-  const missingInPatch = depIds.filter((id) => !seen.has(id))
-  const missingInDeps = [...seen].filter((id) => !(id in deps))
+  const memberNames = new Set(members.map((member) => member.name))
+  const missingInPatch = depIds.filter((id) => !memberNames.has(id))
+  const missingInDeps = [...memberNames].filter((name) => !(name in deps))
   if (missingInPatch.length > 0 || missingInDeps.length > 0) {
     const pieces = []
     if (missingInPatch.length > 0) pieces.push(`dependencies 有但 patch 没有：${missingInPatch.join(', ')}`)
@@ -133,7 +134,7 @@ export function readManifest(rootDir) {
     name: pkg.name,
     version: pkg.version,
     patch: patchRef,
-    members: members.map(({ id }) => ({ id, version: deps[id] })),
+    members: members.map(({ id, name }) => ({ id, name, version: deps[name] })),
   }
 }
 
@@ -145,27 +146,27 @@ export function readManifest(rootDir) {
  */
 export function inspectMembers(rootDir = process.cwd()) {
   const manifest = readManifest(rootDir)
-  const members = manifest.members.map(({ id, version: pin }) => {
-    const installedPkg = path.join(rootDir, 'node_modules', id, 'package.json')
+  const members = manifest.members.map(({ id, name, version: pin }) => {
+    const installedPkg = path.join(rootDir, 'node_modules', name, 'package.json')
     if (!existsSync(installedPkg)) {
-      return { id, version: pin, pin, source: 'manifest' }
+      return { id, name, version: pin, pin, source: 'manifest' }
     }
-    const installed = readJson(installedPkg, `已安装成员 ${id} 的清单`)
-    if (installed.name !== id) {
+    const installed = readJson(installedPkg, `已安装成员 ${name} 的清单`)
+    if (installed.name !== name) {
       throw new SuiteError(
         'E_SUITE_VERSION_MISMATCH',
-        `node_modules 里的 ${id} 实际是 ${String(installed.name)}`,
+        `node_modules 里的 ${name} 实际是 ${String(installed.name)}`,
         '删除 node_modules 后重新安装套件，避免同名目录被占用',
       )
     }
     if (installed.version !== pin) {
       throw new SuiteError(
         'E_SUITE_VERSION_MISMATCH',
-        `成员 ${id} 已安装 ${String(installed.version)}，套件固定 ${pin}`,
+        `成员 ${name} 已安装 ${String(installed.version)}，套件固定 ${pin}`,
         '删除 node_modules 后重新安装套件，不要单独升级成员包',
       )
     }
-    return { id, version: installed.version, pin, source: 'node_modules' }
+    return { id, name, version: installed.version, pin, source: 'node_modules' }
   })
   return { name: manifest.name, version: manifest.version, members }
 }

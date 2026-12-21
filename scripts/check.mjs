@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const manifest = readManifest(root)
 
 for (const member of manifest.members) {
-  execFileSync('npm', ['view', `${member.id}@${member.version}`, 'version', '--registry=https://registry.npmjs.org'], {
+  execFileSync('npm', ['view', `${member.name}@${member.version}`, 'version', '--registry=https://registry.npmjs.org'], {
     stdio: 'ignore',
   })
 }

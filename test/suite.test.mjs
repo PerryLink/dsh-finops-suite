@@ -35,7 +35,7 @@ async function fixture(files) {
 test('manifest members match package dependencies', () => {
   const manifest = readManifest(root)
   const deps = Object.keys(pkg.dependencies || {}).sort()
-  assert.deepEqual(manifest.members.map((member) => member.id).sort(), deps)
+  assert.deepEqual(manifest.members.map((member) => member.name).sort(), deps)
 })
 
 test('package ships samples, src and a complete offline demo', () => {

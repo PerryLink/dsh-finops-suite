@@ -4,9 +4,9 @@
   "kind": "synthetic",
   "created_at": "2026-11-02T00:00:00Z",
   "rows": [
-    { "id": "dsh-einvoice", "version": "0.3.2", "enabled": true },
-    { "id": "dsh-bankrec", "version": "0.2.2", "enabled": true },
-    { "id": "dsh-ap-three-way", "version": "0.2.3", "enabled": true },
-    { "id": "dsh-travel-recon", "version": "0.2.2", "enabled": true }
+    { "id": "perrylink-einvoice", "version": "0.3.2", "enabled": true },
+    { "id": "perrylink-bankrec", "version": "0.2.2", "enabled": true },
+    { "id": "perrylink-ap-three-way", "version": "0.2.3", "enabled": true },
+    { "id": "perrylink-travel-recon", "version": "0.2.2", "enabled": true }
   ]
 }
