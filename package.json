@@ -1,6 +1,6 @@
 {
   "name": "dsh-finops-suite",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "description": "One-command install for dsh-einvoice, dsh-bankrec, dsh-ap-three-way and dsh-travel-recon; optional install-fin-close scripts add dsh-fin-statement from a pinned GitHub commit.",
   "type": "module",
   "license": "Apache-2.0",
@@ -32,7 +32,7 @@
     "check": "node scripts/check.mjs"
   },
   "engines": {
-    "dsh": ">=0.3.0-rc.4 <0.4.0-0",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
     "node": ">=24.9.0 <25"
   },
   "files": [
