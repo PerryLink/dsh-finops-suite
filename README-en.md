@@ -23,9 +23,15 @@ dsh plugin --profile <profile> add dsh-finops-suite
 2. Verify profile registration and run the offline 4/4 member resolution check:
 
 ```bash
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-finops-suite
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-finops-suite
+
 node samples/quickstart/run.mjs --check
 ```
+
+> **Bundle lifecycle note**: This package is an install-only bundle and **registers zero tools of its own** (all tools come from the 4 member plugins). Running `dsh plugin remove dsh-finops-suite` removes only the bundle row — **the 4 installed member plugins stay installed** until removed individually.
 
 3. Optionally install the 5th component (`dsh-fin-statement`, pinned in `fin-close.json`):
 

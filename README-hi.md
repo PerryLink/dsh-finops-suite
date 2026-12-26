@@ -24,6 +24,8 @@ dsh plugin --profile <profile> add dsh-finops-suite
 
 ```bash
 dsh --profile <profile> --dump-config | grep dsh-finops-suite
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-finops-suite
 node samples/quickstart/run.mjs --check
 ```
 

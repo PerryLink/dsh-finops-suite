@@ -23,9 +23,16 @@ dsh plugin --profile <profile> add dsh-finops-suite
 2. 验证 profile 配置与离线成员解析自检（4/4 resolved）：
 
 ```bash
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-finops-suite
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-finops-suite
+
 node samples/quickstart/run.mjs --check
 ```
+
+> **套件机制提示**：本包为纯安装型 bundle，**自身不注册任何工具**（工具由 4 个成员插件提供）；日后执行 `dsh plugin remove dsh-finops-suite` 仅移除套件行，**已安装的 4 个成员插件仍会保留**，需按需单独卸载。
+> **装完后第一句试试**：「帮我装好财务运营四件套（电子发票、银行对账、三单匹配、差旅对账），确认四个成员包都能解析，并列出各自版本。」
 
 3. 如需同时安装第五件三表勾稽插件 `dsh-fin-statement`（从 `fin-close.json` 固定 GitHub commit 安装），运行随包脚本：
 
