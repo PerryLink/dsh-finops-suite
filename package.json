@@ -21,7 +21,9 @@
       "network": false,
       "external": []
     },
-    "capabilities": [],
+    "capabilities": [
+      "tools:register"
+    ],
     "labels": []
   },
   "scripts": {
