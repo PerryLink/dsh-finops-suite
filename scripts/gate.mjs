@@ -149,12 +149,12 @@ check('ACCEPTANCE.csv has an evidence row', () => {
 })
 
 check('quickstart golden check', () => {
-  execFileSync(process.execPath, ['samples/quickstart/run.mjs', '--check'], { cwd: root, stdio: 'pipe' })
+  execFileSync(process.execPath, ['samples/quickstart/run.mjs', '--check'], { cwd: root, stdio: 'pipe', windowsHide: true })
 })
 
 check('node --test', () => {
   try {
-    execFileSync(process.execPath, ['--test', 'test/suite.test.mjs'], { cwd: root, stdio: 'pipe' })
+    execFileSync(process.execPath, ['--test', 'test/suite.test.mjs'], { cwd: root, stdio: 'pipe', windowsHide: true })
   } catch (error) {
     const output = `${error.stdout || ''}${error.stderr || ''}`.trim().split('\n').slice(-8).join('\n')
     throw new Error(`tests failed\n${output}`)
