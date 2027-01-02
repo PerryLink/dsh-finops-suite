@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Finance ops suite",
-    "description": "An install-only suite for DeepSeek Harness: e-invoicing (dsh-einvoice), bank reconciliation (dsh-bankrec), three-way match (dsh-ap-three-way) and travel reconciliation (dsh-travel-recon) pinned to one exact version set. Optional fin-close scripts add dsh-fin-statement from a pinned GitHub commit (4 npm + 1 GitHub, not an npm 5-member suite). The suite has no tool surface of its own."
+    "description": "An install-only suite for DeepSeek Harness: e-invoicing (dsh-einvoice), bank reconciliation (dsh-bankrec), three-way match (dsh-ap-three-way) and travel reconciliation (dsh-travel-recon) pinned to one exact version set. Optional fin-close scripts add dsh-fin-statement from a pinned GitHub commit (4 npm + 1 GitHub, not an npm 5-member suite). The suite has no tool surface of its own.",
+    "detail": "docs/MARKET-en.md"
   }
 }

@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README-en.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 面向 DeepSeek Harness（DSH）的纯安装型财务运营四件套（install-only bundle），一条命令同步安装并版本锁定 `dsh-einvoice`、`dsh-bankrec`、`dsh-ap-three-way` 与 `dsh-travel-recon`，另随包提供可选第五件 `dsh-fin-statement` 安装脚本。
 
@@ -10,7 +10,9 @@
 
 ## 简介
 
-`dsh-finops-suite` 通过 `package.json#dependencies` 精确锁定四个核心财务成员插件的版本，并由 `cordis.patch.yml` 一次性将四行成员写入目标 profile。套件自身不注册工具、命令、UI 插槽或配置键，不读取业务单据、不联网也不调用模型；发票、银行流水、应付三单与差旅核对均由各自成员插件的本地工具执行。
+- **它是什么**：`dsh-finops-suite`（当前版本 `0.2.11`）通过 `package.json#dependencies` 精确锁定四个核心财务成员插件的版本，并由 `cordis.patch.yml` 一次性将四行成员写入目标 profile。套件自身不注册工具、命令、UI 插槽或配置键，发票、银行流水、应付三单与差旅核对均由各自成员插件的本地工具执行。
+- **适合**：需要一条命令统一装齐电子发票、银行对账、应付三单匹配与差旅对账，并保持成员版本共锁、支持离线自检的财务运营场景。
+- **不适合**：只需要单个财务插件且希望独立升级版本，或期望套件本身直接注册业务处理工具与外部系统接口的场景。
 
 ## 快速上手
 
@@ -33,6 +35,7 @@ node samples/quickstart/run.mjs --check
 
 > **套件机制提示**：本包为纯安装型 bundle，**自身不注册任何工具**（工具由 4 个成员插件提供）；日后执行 `dsh plugin remove dsh-finops-suite` 仅移除套件行，**已安装的 4 个成员插件仍会保留**，需按需单独卸载。
 > **装完后第一句试试**：「帮我装好财务运营四件套（电子发票、银行对账、三单匹配、差旅对账），确认四个成员包都能解析，并列出各自版本。」
+> **离线自检示例（输入 / 输出）**：示例输入为本地合成 `samples/quickstart/input/profile.json`、本包 `package.json` 与 `cordis.patch.yml`；输出为与金标 `samples/quickstart/expected/result.json` 一致的 4/4 成员解析结果（支持 `--json` 与 `--check`）。
 
 3. 如需同时安装第五件三表勾稽插件 `dsh-fin-statement`（从 `fin-close.json` 固定 GitHub commit 安装），运行随包脚本：
 
@@ -82,7 +85,11 @@ node samples/quickstart/run.mjs --check
 
 ## 安全边界、权限与已知限制
 
-- **零工具面与纯离线自检**：套件本身不读业务单据、不写磁盘、不调用模型、不发起外部网络请求。
+- **权限声明（零工具面与纯离线自检）**：
+  - 读：仅在离线自检时读取 `samples/quickstart/input/profile.json`（合成 profile dump）与本包 `cordis.patch.yml`、`package.json`；不读取任何业务单据。
+  - 写：无（套件本身不写入业务文件或修改磁盘数据）。
+  - 联网：无（纯离线自检，不发起外部网络请求，也不调用模型）。
+  - 外部系统：无（不接入外部 API 或第三方系统；各成员插件按各自边界独立运行）。
 - **成员版本须随套件同步升级**：单独升级某个成员会导致 `E_SUITE_VERSION_MISMATCH`；升级成员请等待套件发布新的锁定版本。
 - **第五件非 npm 依赖**：`dsh-fin-statement` 通过独立脚本从固定 GitHub commit 安装，不写入 `dependencies`（避免 pnpm 12 `blockExoticSubdeps` 阻断安装）；仓库附带的 `DIAGNOSTIC.md` 仅为 90 天财务诊断试点模板，不含客户数据。
 

@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[中文](README.md) | [English](README-en.md) | [Español](README-es.md) | [Português](README-pt.md) | हिन्दी
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 DeepSeek Harness (DSH) के लिए केवल-इंस्टॉल वित्त संचालन बंडल। एक कमांड में `dsh-einvoice`, `dsh-bankrec`, `dsh-ap-three-way` और `dsh-travel-recon` को इंस्टॉल और संस्करण-पिन करता है, तथा पिन किए गए GitHub कमिट से `dsh-fin-statement` जोड़ने के लिए वैकल्पिक स्क्रिप्ट प्रदान करता है।
 
